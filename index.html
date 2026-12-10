@@ -4,33 +4,92 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="赖鹏旭的个人项目作品集，记录电子信息工程课程实践与竞赛项目。">
-  <meta name="theme-color" content="#10213a">
+  <meta name="theme-color" content="#070a12">
   <title>laipengxu · 赖鹏旭的工程作品集</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./timeline.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=showcase">
+  <script src="./timeline.js?v=showcase" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">跳到正文</a>
-  <header class="masthead" id="top"><div class="wrap navigation">
-    <a class="brand" href="#top"><span class="mark" aria-hidden="true">LP</span><span>laipengxu</span></a>
-    <nav aria-label="站点导航"><a href="#top">主页</a><a href="#timeline">项目时间线</a></nav></div>
+  <header class="masthead">
+    <div class="wrap navigation">
+      <a class="brand" href="#top">laipengxu<span aria-hidden="true">.</span></a>
+      <nav aria-label="站点导航"><a href="#work">代表项目</a><a href="#timeline">项目时间线</a></nav>
+    </div>
+    <div class="reading-progress" aria-hidden="true"></div>
   </header>
 
-  <main id="main" class="wrap">
+  <main id="main">
     <section class="hero" aria-labelledby="title">
-      <div class="intro">
-        <p class="affiliation">电子科技大学 · 英才实验学院 · 电子信息工程</p>
-        <h1 id="title">赖鹏旭<span>工程项目作品集</span></h1>
-        <p class="lede">记录我在嵌入式系统、脑机接口与智能硬件方向的课程实践和竞赛项目。</p>
-        <a class="cta" href="#timeline">浏览项目时间线 <span aria-hidden="true">↓</span></a>
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="wrap hero-content">
+        <p class="hero-label">赖鹏旭 · 电子科技大学英才实验学院</p>
+        <h1 id="title">从信号出发<span>走向真实世界</span></h1>
+        <p class="hero-description">我的工程作品集，记录脑机接口、嵌入式系统与智能硬件的课程实践和竞赛项目。</p>
+        <a class="hero-action" href="#work">探索代表项目 <span aria-hidden="true">↓</span></a>
       </div>
-      <figure class="hero-visual">
-        <img src="./assets/eeg-monitor.png" alt="电脑屏幕上运行的脑电波形监测界面">
-        <figcaption><a href="#eeg-aiot">脑电 AIoT 智控终端 <span aria-hidden="true">↗</span></a><span>全国总决赛一等奖</span></figcaption>
-      </figure>
+      <p class="hero-credit" aria-hidden="true">脑电信号概念图</p>
     </section>
 
-    <section class="timeline" id="timeline" aria-labelledby="timeline-title">
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="wrap section-intro">
+        <h2 id="work-title">代表项目</h2>
+        <p>从采集与理解信号，到让终端执行动作。</p>
+      </div>
+
+      <article class="spotlight wrap" aria-labelledby="aiot-title">
+        <div class="spotlight-copy">
+          <p class="project-meta"><time datetime="2026-08">2026.08</time><span>全国大学生物联网设计竞赛</span></p>
+          <h3 id="aiot-title">脑电 AIoT 智控终端</h3>
+          <p>在 RK3588 上集成脑电监测与边缘推理，让巡检小车和智能家居设备响应脑电识别结果。</p>
+          <a class="text-link" href="#eeg-aiot">查看项目 · 全国总决赛一等奖 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="project-gallery">
+          <div class="gallery-controls" hidden>
+            <div class="gallery-tabs" role="tablist" aria-label="智控终端图集">
+              <button type="button" role="tab" id="tab-signal" aria-controls="panel-signal" aria-selected="true">脑电监测</button>
+              <button type="button" role="tab" id="tab-rover" aria-controls="panel-rover" aria-selected="false" tabindex="-1">巡检小车</button>
+            </div>
+          </div>
+          <figure class="gallery-frame zoomable gallery-signal" id="panel-signal">
+            <img src="./assets/eeg-monitor.png" alt="电脑屏幕上运行的脑电波形监测界面" loading="lazy">
+            <figcaption>终端的多通道脑电波形监测界面</figcaption>
+          </figure>
+          <figure class="gallery-frame zoomable gallery-rover" id="panel-rover">
+            <img src="./assets/patrol-rover.png" alt="带有传感器和主控部件标注的履带式巡检小车" loading="lazy">
+            <figcaption>团队制作的履带式巡检小车</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="mobility" aria-labelledby="mobility-title">
+        <div class="wrap mobility-layout">
+          <div class="mobility-copy">
+            <p class="project-meta"><time datetime="2026-11">2026.11</time><span>嵌入式芯片与系统设计竞赛</span></p>
+            <h3 id="mobility-title">智能脑控<br>轮椅系统</h3>
+            <p>把脑电信号采集、识别和轮椅控制串联起来，探索 FPGA 在辅助出行系统中的应用。</p>
+            <a class="text-link" href="#fpga-wheelchair">查看项目 · 全国总决赛三等奖 <span aria-hidden="true">↗</span></a>
+          </div>
+          <figure class="mobility-image zoomable">
+            <img src="./assets/fpga-system.png" alt="脑控轮椅从采集、识别到执行的系统结构图" loading="lazy">
+            <figcaption>基于 FPGA 的智能脑控轮椅系统结构图</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="wrap robotics" aria-labelledby="robotics-title">
+        <div>
+          <p class="project-meta"><time datetime="2025-12">2025.12</time><span>鲲鹏创新大赛年度总决赛</span></p>
+          <h3 id="robotics-title">让机械臂<br>分拣异形物体</h3>
+        </div>
+        <div class="robotics-copy">
+          <p>以香橙派鲲鹏开发板为平台，面向异形物体的分拣任务，设计仿生机械臂系统。</p>
+          <a class="text-link" href="#kunpeng-robot-arm">查看项目 · 高校赛道铜奖 <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </section>
+
+    <section class="timeline wrap" id="timeline" aria-labelledby="timeline-title">
       <div class="timeline-heading">
         <div><h2 id="timeline-title">项目时间线</h2><p id="results" aria-live="polite">6 个项目</p></div>
         <div class="controls" hidden>

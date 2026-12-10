@@ -66,12 +66,58 @@ function openLinkedProject() {
 }
 
 window.addEventListener('hashchange', openLinkedProject);
-document.querySelector('.hero-visual a').addEventListener('click', () => {
-  if (location.hash === '#eeg-aiot') openLinkedProject();
+for (const link of document.querySelectorAll('.work .text-link')) {
+  link.addEventListener('click', () => {
+    if (location.hash === link.hash) openLinkedProject();
+  });
+}
+
+const galleryTabs = [...document.querySelectorAll('.gallery-tabs [role="tab"]')];
+const galleryPanels = galleryTabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+
+function showGalleryTab(index, moveFocus = false) {
+  galleryTabs.forEach((tab, position) => {
+    const selected = position === index;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    galleryPanels[position].hidden = !selected;
+  });
+  if (moveFocus) galleryTabs[index].focus();
+}
+
+galleryTabs.forEach((tab, index) => {
+  const panel = galleryPanels[index];
+  panel.setAttribute('role', 'tabpanel');
+  panel.setAttribute('aria-labelledby', tab.id);
+  tab.addEventListener('click', () => showGalleryTab(index));
+  tab.addEventListener('keydown', event => {
+    const destinations = {
+      ArrowLeft: (index + galleryTabs.length - 1) % galleryTabs.length,
+      ArrowRight: (index + 1) % galleryTabs.length,
+      Home: 0,
+      End: galleryTabs.length - 1
+    };
+    if (!Object.hasOwn(destinations, event.key)) return;
+    event.preventDefault();
+    showGalleryTab(destinations[event.key], true);
+  });
 });
+showGalleryTab(0);
+document.querySelector('.gallery-controls').hidden = false;
+
+const progress = document.querySelector('.reading-progress');
+function updateProgress() {
+  const remaining = document.documentElement.scrollHeight - innerHeight;
+  progress.style.transform = 'scaleX(' + (remaining > 0 ? scrollY / remaining : 0) + ')';
+}
+window.addEventListener('scroll', updateProgress, { passive: true });
+window.addEventListener('resize', updateProgress);
+window.addEventListener('load', updateProgress);
+list.addEventListener('toggle', updateProgress, true);
+updateProgress();
 
 if (typeof viewer.showModal === 'function') {
-  for (const image of document.querySelectorAll('.detail-image img')) {
+  for (const image of document.querySelectorAll('.detail-image img, .zoomable img')) {
     const caption = image.closest('figure').querySelector('figcaption');
     const trigger = document.createElement('button');
     trigger.type = 'button';
