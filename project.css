@@ -150,3 +150,63 @@
   margin: .65rem 0 0;
 }
 .case-source-list li + li { margin-top: .28rem; }
+
+.wheelchair-cover img {
+  object-fit: contain;
+  background: #fff;
+}
+.wheel-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  margin: 0 0 1.45rem;
+}
+.wheel-results > div {
+  background: #eaf0e9;
+  border-top: 2px solid #adc1b3;
+  padding: .65rem .86rem;
+}
+.wheel-results dt {
+  color: #365647;
+  font-size: .83rem;
+  font-weight: 700;
+}
+.wheel-results dd {
+  margin: 0;
+  color: #243f32;
+  font-size: clamp(1.35rem, 3vw, 2.1rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 780;
+  line-height: 1.32;
+}
+.wheel-results dd small,
+.wheel-results dd.metric-context {
+  color: var(--secondary);
+  font-size: .78rem;
+  font-weight: 500;
+}
+.wheel-results dd.metric-context { margin-top: .27rem; }
+.wheel-benchmark {
+  width: 100%;
+  margin-block: .45rem .85rem;
+  border-collapse: collapse;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.wheel-benchmark caption {
+  padding-bottom: .38rem;
+  color: var(--secondary);
+  font-size: .82rem;
+  text-align: left;
+}
+.wheel-benchmark th, .wheel-benchmark td {
+  padding: .42rem .45rem;
+  border-bottom: 1px solid var(--rule);
+}
+.wheel-benchmark th { font-weight: 670; }
+.wheel-benchmark thead { background: #eaf0e9; }
+@media (max-width: 420px) {
+  .wheel-results { grid-template-columns: minmax(0, 1fr); }
+  .wheel-benchmark { font-size: .84rem; }
+}

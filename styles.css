@@ -103,7 +103,21 @@ h3 {
 }
 
 .meta:last-child { margin-bottom: 0; }
-.award { color: var(--notice); font-weight: 700; }
+.award {
+  width: fit-content;
+  margin-block: .35rem .14rem;
+  padding: .19rem .56rem;
+  border-left: 3px solid #986623;
+  background: #f2e8d2;
+  color: #653c0d;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.36;
+}
+.case-hero .award {
+  margin-block: .45rem .55rem;
+  font-size: clamp(1.38rem, 3.3vw, 1.8rem);
+}
 
 .background {
   display: grid;
