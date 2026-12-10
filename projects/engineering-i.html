@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="这是一套课程用的光通信原型。它把输入的数据变成光信号，在另一端恢复成字符，再用 OLED 显示。作品有独立的发射端和接收端，可以直接观察输入与输出是否一致。">
+  <meta name="description" content="这是一套工创 I 的光通信教学原型。发送端把字节信息转换为光信号，独立接收端恢复字符，再用 OLED 显示。课程用收发一致性和不同距离下的表现验证链路。">
   <meta name="theme-color" content="#faf9f5">
   <title>工程实践创新项目 I · 光通信原型 · 赖鹏旭</title>
   <link rel="stylesheet" href="../styles.css?v=case-study">
-  <link rel="stylesheet" href="../project.css?v=project-dossier-2">
+  <link rel="stylesheet" href="../project.css?v=course-evidence">
 </head>
 <body>
   <main class="case-page">
@@ -21,17 +21,18 @@
           <p class="case-meta">2025 年春</p>
           <h1 id="case-title">工程实践创新项目 I · 光通信原型</h1>
           <p class="case-context">课程实践 · 挑战性课程 · 2 学分</p>
-          <p class="case-lede">这是一套课程用的光通信原型。它把输入的数据变成光信号，在另一端恢复成字符，再用 OLED 显示。作品有独立的发射端和接收端，可以直接观察输入与输出是否一致。</p>
+          <p class="case-lede">这是一套工创 I 的光通信教学原型。发送端把字节信息转换为光信号，独立接收端恢复字符，再用 OLED 显示。课程用收发一致性和不同距离下的表现验证链路。</p>
+          <p class="case-demo-link"><a href="#demo">查看演示视频</a></p>
         </div>
         <figure class="case-figure case-cover"><a href="../assets/projects/optical-receiver.webp" aria-label="查看大图：接收端外壳，来自课程报告中的结构模型。"><img src="../assets/projects/optical-receiver.webp" alt="光通信接收端外壳的三维模型" width="426" height="341" fetchpriority="high" decoding="async"></a><figcaption>接收端外壳，来自课程报告中的结构模型。</figcaption></figure>
       </header>
       <section class="case-section">
         <h2>题目与要求</h2>
         <div class="case-content">
-          <h3>基本任务</h3>
-          <p>发出一个字节，接收端恢复该字节，并在屏幕上正确显示。</p>
-          <h3>扩展任务</h3>
-          <p>传输四个 ASCII 字节。课程还要求区分单次发送和持续发送，并观察光路被遮挡及恢复时的系统行为。</p>
+          <h3>基本要求</h3>
+          <p>完成单字节光传输，在 1 米基础测试条件下，接收端能正确显示发送的数据。</p>
+          <h3>发挥要求</h3>
+          <p>将消息扩展为四个 ASCII 字节，区分单次与持续传输。遮挡光路时观察通信中断，恢复光路后验证重新接收。</p>
         </div>
       </section>
       <section class="case-section">
@@ -45,23 +46,37 @@
       <section class="case-section">
         <h2>方案与实现</h2>
         <div class="case-content">
-          <h3>发送端</h3>
-          <p>程序读取输入与发送模式，将待发字节组织为光链路可传送的信号。单次模式用于验证一个消息，持续模式便于观察消息重复到达的过程。</p>
-          <h3>接收端</h3>
-          <p>接收端把接收到的光信号转换为可处理的数据，程序恢复字节并更新 OLED。展示件有独立外壳，可直接观察字符变化。</p>
-          <h3>收发联调</h3>
-          <p>分别检查单字节、多字节、遮挡和恢复几项测试。调试时用屏幕读数和发送端的输入作对照，区分接收失败和显示错误。</p>
+          <h3>发送与消息组织</h3>
+          <p>发送端按模式组织待发数据，控制光链路传输。单字节用于基线检查，多字节用于观察完整消息是否一致。</p>
+          <h3>接收与显示</h3>
+          <p>接收端把光输入转换为可处理的电信号，完成解码后再更新 OLED。接收模块独立供电并有自己的外壳，屏幕可直接作为验收读数。</p>
+          <h3>联调方法</h3>
+          <p>依次确认单端输入、短距离收发、多字节顺序与光路遮挡，最后再扩大收发距离。这样能针对发送、链路和显示分别排查错误。</p>
         </div>
       </section>
       <section class="case-section">
         <h2>验证与结果</h2>
         <div class="case-content">
-          <h3>课程记录</h3>
-          <p>结题报告记录了单字节与四字节演示，也记录了遮挡期间接收中断、光路恢复后继续接收的测试。视频节选聚焦接收端读数。</p>
+          <dl class="case-metrics">
+            <div><dt>基本距离</dt><dd>1 米</dd><dd class="metric-context">课程记录中的单字节测试</dd></div>
+            <div><dt>扩展消息</dt><dd>4 字节</dd><dd class="metric-context">ASCII 字符</dd></div>
+            <div><dt>扩展距离</dt><dd>10 米</dd><dd class="metric-context">课程报告记录的现场条件</dd></div>
+          </dl>
+          <table class="case-data-table">
+            <caption>课程报告、设计记录及演示中的验证摘要</caption>
+            <thead><tr><th scope="col">验证项</th><th scope="col">记录</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">近距离收发</th><td>1 米条件下完成单字节传输，接收端正确显示。</td></tr>
+              <tr><th scope="row">四字节消息</th><td>报告记录了四个 ASCII 字节的发送、接收与显示。</td></tr>
+              <tr><th scope="row">遮挡与恢复</th><td>遮挡期间接收中断，恢复光路后继续收到数据。</td></tr>
+              <tr><th scope="row">扩展距离</th><td>课程报告记载在 10 米条件下接收端仍能显示测试信息。</td></tr>
+            </tbody>
+          </table>
+          <p>结果来自课程技术总结报告，适用于报告中的对准与测试环境。现有演示聚焦接收端读数。</p>
         </div>
       </section>
       <section class="case-section">
-        <h2>演示视频</h2>
+        <h2 id="demo">演示视频</h2>
         <div class="case-content">
           <p class="case-note">来自项目演示的无声节选，可在网页直接播放。</p>
           <div class="case-videos">
@@ -93,7 +108,7 @@
         <h2>资料与文档</h2>
         <div class="case-content">
           <p><a href="../assets/project-docs/engineering-i-brief.pdf">查看项目技术简报（PDF）</a></p>
-          <p class="case-note">依据现有材料整理的公开版，包含任务、实现和验证记录。</p>
+          <p class="case-note">依据项目报告、演示材料与公开工程整理，附验证记录和资料来源。</p>
         </div>
       </section>
     </article>

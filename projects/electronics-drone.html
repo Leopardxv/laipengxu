@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="这是一套面向电赛的室内四旋翼验证平台。项目把 PX4 飞控、UWB 室内定位、地面调试和飞行日志放到一起，验证无 GPS 场地中的基本飞行流程。">
+  <meta name="description" content="这是一套电赛室内四旋翼验证平台。项目将 PX4 飞控、UWB 定位、ROS/MAVROS 调试程序和地面站连接起来，主要验证无 GPS 场地下的飞行控制和状态回看。">
   <meta name="theme-color" content="#faf9f5">
   <title>电赛无人机 · 赖鹏旭</title>
   <link rel="stylesheet" href="../styles.css?v=case-study">
-  <link rel="stylesheet" href="../project.css?v=project-dossier-2">
+  <link rel="stylesheet" href="../project.css?v=course-evidence">
 </head>
 <body>
   <main class="case-page">
@@ -21,17 +21,18 @@
           <p class="case-meta"><time datetime="2025-06">2025.06</time>–<time datetime="2025-07">07</time></p>
           <h1 id="case-title">电赛无人机</h1>
           <p class="case-context">电子设计竞赛实践</p>
-          <p class="case-lede">这是一套面向电赛的室内四旋翼验证平台。项目把 PX4 飞控、UWB 室内定位、地面调试和飞行日志放到一起，验证无 GPS 场地中的基本飞行流程。</p>
+          <p class="case-lede">这是一套电赛室内四旋翼验证平台。项目将 PX4 飞控、UWB 定位、ROS/MAVROS 调试程序和地面站连接起来，主要验证无 GPS 场地下的飞行控制和状态回看。</p>
+          <p class="case-demo-link"><a href="#demo">查看演示视频</a></p>
         </div>
         <figure class="case-figure case-cover"><a href="../assets/projects/drone-test.webp" aria-label="查看大图：四旋翼在室内场地调试，截自项目试飞记录。"><img src="../assets/projects/drone-test.webp" alt="室内场地和放在试飞平台上的四旋翼" width="770" height="377" fetchpriority="high" decoding="async"></a><figcaption>四旋翼在室内场地调试，截自项目试飞记录。</figcaption></figure>
       </header>
       <section class="case-section">
         <h2>题目与要求</h2>
         <div class="case-content">
-          <h3>项目验证任务</h3>
-          <p>在室内测试场地联调飞控与定位数据，检查起飞、悬停和降落流程，并保留日志用于复盘。</p>
-          <h3>赛题参考</h3>
-          <p>资料中收录的 2025 年电赛 H 题要求多旋翼在指定网格内巡查，规划航线、避开禁飞区，并识别、记录和回传巡查结果。这里将 H 题列作赛题参考，现有材料仅能确认下述原型联调。</p>
+          <h3>预研任务</h3>
+          <p>联调飞控、定位和地面站，检查起飞、悬停、降落等基础流程，并保存飞行日志。</p>
+          <h3>参考赛题</h3>
+          <p>文件夹收录的 2025 年电赛 H 题要求多旋翼在 9×7 网格中覆盖可飞区域、绕开禁飞区，并把巡查结果送回地面站。它说明了训练所面对的任务类型。</p>
         </div>
       </section>
       <section class="case-section">
@@ -45,23 +46,32 @@
       <section class="case-section">
         <h2>方案与实现</h2>
         <div class="case-content">
-          <h3>飞行平台</h3>
-          <p>四旋翼采用 PX4 飞控，地面站用于观察姿态和检查设备状态。调试从台架和场地检查开始，再进入基本飞行流程。</p>
-          <h3>室内定位</h3>
-          <p>UWB 用于获取位置数据。联调程序处理定位消息与上位机通信，使位置、飞控状态和测试时间可以在日志中对照。</p>
-          <h3>测试流程</h3>
-          <p>测试记录按起飞、稳定悬停与降落整理。视频展示室内场地和飞行平台，地面站图展示姿态查看界面。</p>
+          <h3>飞控与定位</h3>
+          <p>用 PX4 飞控维持飞行状态，通过 UWB 引入室内位置数据。ROS/MAVROS 程序处理位置、飞行模式及地面端消息。</p>
+          <h3>地面站与过程记录</h3>
+          <p>地面端观察姿态及系统状态。流程脚本覆盖起飞、稳定悬停和降落，飞控日志为复盘提供时间轴。</p>
+          <h3>从台架到场地</h3>
+          <p>先查看定位和串口消息，再观察环境中的整机状态。地面站画面与场地视频展示的是联调平台，和赛题完整验收可以分别核对。</p>
         </div>
       </section>
       <section class="case-section">
         <h2>验证与结果</h2>
         <div class="case-content">
-          <h3>现有记录</h3>
-          <p>保留了室内联调视频、飞控日志、UWB 相关工程文件和测试脚本。赛题提交结果、正式评分和获奖情况暂无可核实记录。</p>
+          <table class="case-data-table">
+            <caption>课程报告、设计记录及演示中的验证摘要</caption>
+            <thead><tr><th scope="col">验证项</th><th scope="col">记录</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">定位与通信</th><td>有 UWB 工程、飞控固件和联调脚本。</td></tr>
+              <tr><th scope="row">基础动作</th><td>代码覆盖起飞、悬停和降落，另有室内调试视频。</td></tr>
+              <tr><th scope="row">日志与复盘</th><td>文件夹包含 PX4 飞行日志，可供回查调试过程。</td></tr>
+              <tr><th scope="row">正式评分</th><td>现有目录收录多个题目资料，正式选题、全题验收和获奖情况待核实。</td></tr>
+            </tbody>
+          </table>
+          <p>网页将赛题参考与已确认的室内验证分开。时间按本地研发资料和飞行日志记录。</p>
         </div>
       </section>
       <section class="case-section">
-        <h2>演示视频</h2>
+        <h2 id="demo">演示视频</h2>
         <div class="case-content">
           <p class="case-note">来自项目演示的无声节选，可在网页直接播放。</p>
           <div class="case-videos">
@@ -93,7 +103,7 @@
         <h2>资料与文档</h2>
         <div class="case-content">
           <p><a href="../assets/project-docs/electronics-drone-brief.pdf">查看项目技术简报（PDF）</a></p>
-          <p class="case-note">依据现有材料整理的公开版，包含任务、实现和验证记录。</p>
+          <p class="case-note">依据项目报告、演示材料与公开工程整理，附验证记录和资料来源。</p>
           <ul class="case-source-list">
             <li><a href="https://www.dxsjs.sdu.edu.cn/info/1003/2014.htm">2025 年全国大学生电子设计竞赛赛题公示</a></li>
             <li><a href="https://nuedc.org/problems/2025_H%E9%A2%98_%E9%87%8E%E7%94%9F%E5%8A%A8%E7%89%A9%E5%B7%A1%E6%9F%A5%E7%B3%BB%E7%BB%9F.pdf">H 题《野生动物巡查系统》题面</a></li>
