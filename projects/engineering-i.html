@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="这是一套工创 I 的光通信教学原型。团队验证了短消息能通过光链路在发送端和接收端之间传输，并把收到的内容显示在 OLED 上。">
+  <meta name="theme-color" content="#faf9f5">
+  <title>工程实践创新项目 I · 光通信原型 · 赖鹏旭</title>
+  <link rel="stylesheet" href="../styles.css?v=case-study">
+  <link rel="stylesheet" href="../project.css?v=gallery">
+</head>
+<body>
+  <main class="case-page">
+    <nav class="case-nav" aria-label="项目页导航">
+      <a href="../index.html#work">← 返回项目列表</a>
+      <span>赖鹏旭</span>
+    </nav>
+    <article aria-labelledby="case-title">
+      <header class="case-hero">
+        <div>
+          <p class="case-meta">2025 年春</p>
+          <h1 id="case-title">工程实践创新项目 I · 光通信原型</h1>
+          <p class="case-context">课程实践 · 挑战性课程 · 2 学分</p>
+          <p class="case-lede">这是一套工创 I 的光通信教学原型。团队验证了短消息能通过光链路在发送端和接收端之间传输，并把收到的内容显示在 OLED 上。</p>
+        </div>
+        <figure class="case-figure case-cover"><a href="../assets/projects/optical-receiver.webp" aria-label="查看大图：接收端外壳，来自课程报告中的结构模型。"><img src="../assets/projects/optical-receiver.webp" alt="光通信接收端外壳的三维模型" width="426" height="341" fetchpriority="high" decoding="async"></a><figcaption>接收端外壳，来自课程报告中的结构模型。</figcaption></figure>
+      </header>
+      <section class="case-section">
+        <h2>系统流程</h2>
+        <div class="case-content">
+          <ol class="case-steps"><li><strong>发送</strong><span>将待传输的字节转成光信号</span></li>
+            <li><strong>接收</strong><span>将光信号还原成数据</span></li>
+            <li><strong>显示</strong><span>在 OLED 上显示解码结果</span></li></ol>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>设计与实现</h2>
+        <div class="case-content">
+          <h3>收发验证</h3>
+          <p>团队分别测试了单字节和多字节消息。除了检验接收端能否显示发送内容，也检查了不同传输模式之间的切换。</p>
+          <h3>我的工作</h3>
+          <p>编写收发两端程序，负责联调、功能测试和软件优化。</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>项目图集</h2>
+        <div class="case-content">
+          <div class="case-gallery"><figure class="case-figure wide compact"><a href="../assets/projects/optical-display.webp" aria-label="查看大图：实物展示中的接收端，可见外壳和 OLED 显示窗口。"><img src="../assets/projects/optical-display.webp" alt="光通信接收端实物及 OLED 显示窗口" width="112" height="116" loading="lazy" decoding="async"></a><figcaption>实物展示中的接收端，可见外壳和 OLED 显示窗口。</figcaption></figure></div>
+        </div>
+      </section>
+
+    </article>
+    <nav class="case-related" aria-label="其他项目">
+      <a href="../index.html#work">返回全部项目</a>
+      <a href="./electronics-drone.html"><small>下一项</small>电赛无人机</a>
+    </nav>
+  </main>
+</body>
+</html>

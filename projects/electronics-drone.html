@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2025 年电赛无人机实践，围绕室内定位和四旋翼飞控开展联调。项目材料包括 PX4 飞控固件、UWB 定位相关文件、测试程序和飞行日志。">
+  <meta name="theme-color" content="#faf9f5">
+  <title>电赛无人机 · 赖鹏旭</title>
+  <link rel="stylesheet" href="../styles.css?v=case-study">
+  <link rel="stylesheet" href="../project.css?v=gallery">
+</head>
+<body>
+  <main class="case-page">
+    <nav class="case-nav" aria-label="项目页导航">
+      <a href="../index.html#work">← 返回项目列表</a>
+      <span>赖鹏旭</span>
+    </nav>
+    <article aria-labelledby="case-title">
+      <header class="case-hero">
+        <div>
+          <p class="case-meta"><time datetime="2025-06">2025.06</time>–<time datetime="2025-07">07</time></p>
+          <h1 id="case-title">电赛无人机</h1>
+          <p class="case-context">电子设计竞赛实践</p>
+          <p class="case-lede">2025 年电赛无人机实践，围绕室内定位和四旋翼飞控开展联调。项目材料包括 PX4 飞控固件、UWB 定位相关文件、测试程序和飞行日志。</p>
+        </div>
+        <figure class="case-figure case-cover"><a href="../assets/projects/drone-test.webp" aria-label="查看大图：四旋翼在室内场地调试，截自项目试飞记录。"><img src="../assets/projects/drone-test.webp" alt="室内场地和放在试飞平台上的四旋翼" width="770" height="377" fetchpriority="high" decoding="async"></a><figcaption>四旋翼在室内场地调试，截自项目试飞记录。</figcaption></figure>
+      </header>
+      <section class="case-section">
+        <h2>系统流程</h2>
+        <div class="case-content">
+          <ol class="case-steps"><li><strong>室内定位</strong><span>UWB 提供位置数据</span></li>
+            <li><strong>飞控联调</strong><span>核对定位消息与飞控状态</span></li>
+            <li><strong>场地验证</strong><span>记录起飞、悬停和降落流程</span></li></ol>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>设计与实现</h2>
+        <div class="case-content">
+          <h3>室内定位与飞控</h3>
+          <p>项目使用 PX4 飞控，结合 UWB 位置信息开展室内飞行测试。地面站用于查看飞控姿态与状态，项目还保留了用于复盘的飞行日志。</p>
+          <h3>验证流程</h3>
+          <p>现有测试程序覆盖起飞、稳定悬停和降落。场地测试画面和地面站画面分别展示了实体系统与调试端。</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>项目图集</h2>
+        <div class="case-content">
+          <div class="case-gallery"><figure class="case-figure wide"><a href="../assets/projects/drone-ground-station.webp" aria-label="查看大图：地面站姿态视图，用于检查飞控状态。"><img src="../assets/projects/drone-ground-station.webp" alt="地面站界面中的飞行器姿态示意" width="810" height="551" loading="lazy" decoding="async"></a><figcaption>地面站姿态视图，用于检查飞控状态。</figcaption></figure></div>
+        </div>
+      </section>
+
+    </article>
+    <nav class="case-related" aria-label="其他项目">
+      <a href="./engineering-i.html"><small>上一项</small>工程实践创新项目 I · 光通信原型</a>
+      <a href="./engineering-ii.html"><small>下一项</small>工程实践创新项目 II · 电子时钟与双轮平衡小车</a>
+    </nav>
+  </main>
+</body>
+</html>

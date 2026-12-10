@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="团队把柔性机械臂装在移动底盘上，用于检测、夹取和分拣形状不规则的物体。该项目获得 2025 年鲲鹏创新大赛高校赛道铜奖。">
+  <meta name="theme-color" content="#faf9f5">
+  <title>基于香橙派鲲鹏开发板的仿生机械臂异形物体分拣平台 · 赖鹏旭</title>
+  <link rel="stylesheet" href="../styles.css?v=case-study">
+  <link rel="stylesheet" href="../project.css?v=gallery">
+</head>
+<body>
+  <main class="case-page">
+    <nav class="case-nav" aria-label="项目页导航">
+      <a href="../index.html#work">← 返回项目列表</a>
+      <span>赖鹏旭</span>
+    </nav>
+    <article aria-labelledby="case-title">
+      <header class="case-hero">
+        <div>
+          <p class="case-meta"><time datetime="2025-12">2025.12</time></p>
+          <h1 id="case-title">基于香橙派鲲鹏开发板的仿生机械臂异形物体分拣平台</h1>
+          <p class="case-context">鲲鹏创新大赛年度总决赛 · <strong class="award">高校赛道铜奖</strong></p>
+          <p class="case-lede">团队把柔性机械臂装在移动底盘上，用于检测、夹取和分拣形状不规则的物体。该项目获得 2025 年鲲鹏创新大赛高校赛道铜奖。</p>
+        </div>
+        <figure class="case-figure case-cover"><a href="../assets/projects/arm-prototype.webp" aria-label="查看大图：设计报告中的移动分拣原型，柔性触手安装在小车上。"><img src="../assets/projects/arm-prototype.webp" alt="安装柔性仿生机械臂的移动小车原型" width="1180" height="885" fetchpriority="high" decoding="async"></a><figcaption>设计报告中的移动分拣原型，柔性触手安装在小车上。</figcaption></figure>
+      </header>
+      <section class="case-section">
+        <h2>系统流程</h2>
+        <div class="case-content">
+          <ol class="case-steps"><li><strong>识别物体</strong><span>视觉模型检测待分拣目标</span></li>
+            <li><strong>移动到位</strong><span>全向底盘配合导航接近目标</span></li>
+            <li><strong>柔性抓取</strong><span>仿生触手与承托机构配合取放</span></li></ol>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>设计与实现</h2>
+        <div class="case-content">
+          <h3>视觉与移动</h3>
+          <p>设计报告以香橙派为计算平台，结合 YOLO 目标识别、ROS 2 建图与导航，以及麦克纳姆轮底盘，把目标识别和车体移动连接起来。</p>
+          <h3>机械臂与末端</h3>
+          <p>末端采用柔性触手与承托机构，既能贴合异形目标，也能在移动时托住物体。配图展示设计报告中的原型与结构建模。</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>项目图集</h2>
+        <div class="case-content">
+          <div class="case-gallery"><figure class="case-figure "><a href="../assets/projects/arm-design.webp" aria-label="查看大图：柔性触手的三维模型。"><img src="../assets/projects/arm-design.webp" alt="仿生触手的三维建模预览" width="1180" height="756" loading="lazy" decoding="async"></a><figcaption>柔性触手的三维模型。</figcaption></figure>
+            <figure class="case-figure "><a href="../assets/projects/arm-testing.webp" aria-label="查看大图：项目报告中的室内分拣场地。"><img src="../assets/projects/arm-testing.webp" alt="机械臂小车和不同颜色形状的测试物体" width="1180" height="664" loading="lazy" decoding="async"></a><figcaption>项目报告中的室内分拣场地。</figcaption></figure>
+            <figure class="case-figure wide"><a href="../assets/projects/arm-controller.webp" aria-label="查看大图：项目报告记录的底盘控制板。"><img src="../assets/projects/arm-controller.webp" alt="机器人底盘电子控制板" width="843" height="858" loading="lazy" decoding="async"></a><figcaption>项目报告记录的底盘控制板。</figcaption></figure></div>
+        </div>
+      </section>
+
+    </article>
+    <nav class="case-related" aria-label="其他项目">
+      <a href="./engineering-ii.html"><small>上一项</small>工程实践创新项目 II · 电子时钟与双轮平衡小车</a>
+      <a href="./engineering-iii.html"><small>下一项</small>工程实践创新项目 III · Linux 智能学习平台</a>
+    </nav>
+  </main>
+</body>
+</html>

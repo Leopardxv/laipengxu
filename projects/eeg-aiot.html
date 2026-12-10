@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="团队将多通道脑电监测与边缘推理集成到 RK3588 终端，把识别结果接到巡检小车与智能家居设备。项目获全国大学生物联网设计竞赛全国总决赛一等奖。">
+  <meta name="theme-color" content="#faf9f5">
+  <title>贯穿工业巡检与智能家居的脑电 AIoT 智控终端 · 赖鹏旭</title>
+  <link rel="stylesheet" href="../styles.css?v=case-study">
+  <link rel="stylesheet" href="../project.css?v=gallery">
+</head>
+<body>
+  <main class="case-page">
+    <nav class="case-nav" aria-label="项目页导航">
+      <a href="../index.html#work">← 返回项目列表</a>
+      <span>赖鹏旭</span>
+    </nav>
+    <article aria-labelledby="case-title">
+      <header class="case-hero">
+        <div>
+          <p class="case-meta"><time datetime="2026-08">2026.08</time></p>
+          <h1 id="case-title">贯穿工业巡检与智能家居的脑电 AIoT 智控终端</h1>
+          <p class="case-context">全国大学生物联网设计竞赛 · <strong class="award">全国总决赛一等奖</strong></p>
+          <p class="case-lede">团队将多通道脑电监测与边缘推理集成到 RK3588 终端，把识别结果接到巡检小车与智能家居设备。项目获全国大学生物联网设计竞赛全国总决赛一等奖。</p>
+        </div>
+        <figure class="case-figure case-cover"><a href="../assets/projects/aiot-monitor.webp" aria-label="查看大图：脑电终端开发现场，可见实时脑电波形与状态显示。"><img src="../assets/projects/aiot-monitor.webp" alt="电脑屏幕上运行的多通道脑电监测终端" width="1180" height="675" fetchpriority="high" decoding="async"></a><figcaption>脑电终端开发现场，可见实时脑电波形与状态显示。</figcaption></figure>
+      </header>
+      <section class="case-section">
+        <h2>系统流程</h2>
+        <div class="case-content">
+          <ol class="case-steps"><li><strong>脑电采集</strong><span>获取多通道 EEG 波形</span></li>
+            <li><strong>终端处理</strong><span>在 RK3588 上显示波形并进行边缘推理</span></li>
+            <li><strong>设备联动</strong><span>用 ROS 2 和物联网接口联动设备</span></li></ol>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>设计与实现</h2>
+        <div class="case-content">
+          <h3>监测与识别</h3>
+          <p>终端实时展示多通道脑电波形、注意力与情绪相关结果，边缘端集成了相应的推理模块。</p>
+          <h3>两类应用</h3>
+          <p>巡检端通过 ROS 2 将注意力指标用于车速联动，智能家居端通过涂鸦物联网平台连接设备。两类演示共享脑电终端。</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>项目图集</h2>
+        <div class="case-content">
+          <div class="case-gallery"><figure class="case-figure "><a href="../assets/projects/aiot-rover.webp" aria-label="查看大图：履带式巡检小车及主要硬件标注。"><img src="../assets/projects/aiot-rover.webp" alt="带有主控及传感器标注的履带式巡检小车" width="556" height="415" loading="lazy" decoding="async"></a><figcaption>履带式巡检小车及主要硬件标注。</figcaption></figure>
+            <figure class="case-figure "><a href="../assets/projects/aiot-integration.webp" aria-label="查看大图：项目材料中的脑电数据与涂鸦氛围灯对接示意。"><img src="../assets/projects/aiot-integration.webp" alt="涂鸦云平台与 ESP32-S3 氛围灯之间的通信示意图" width="586" height="381" loading="lazy" decoding="async"></a><figcaption>项目材料中的脑电数据与涂鸦氛围灯对接示意。</figcaption></figure></div>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>相关资料</h2>
+        <div class="case-content">
+          <p><a href="https://news.uestc.edu.cn/info/1004/43401.htm">电子科技大学获奖报道</a></p>
+        </div>
+      </section>
+    </article>
+    <nav class="case-related" aria-label="其他项目">
+      <a href="./engineering-iii.html"><small>上一项</small>工程实践创新项目 III · Linux 智能学习平台</a>
+      <a href="./fpga-wheelchair.html"><small>下一项</small>基于 FPGA 的智能脑控轮椅系统</a>
+    </nav>
+  </main>
+</body>
+</html>
