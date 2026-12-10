@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="赖鹏旭的个人项目作品集，记录电子信息工程课程实践与竞赛项目。">
+  <meta name="theme-color" content="#f7f8f4">
+  <title>赖鹏旭 · 工程项目作品集</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./timeline.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="masthead wrap" id="top">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">LP</span><span>赖鹏旭</span></a>
+    <nav aria-label="站点导航"><a href="#timeline">项目时间线</a></nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <p class="affiliation">电子科技大学英才实验学院 · 电子信息工程</p>
+        <h1 id="title">工程项目<br><em>作品集</em></h1>
+        <p class="lede">记录我的课程实践与竞赛项目，涉及嵌入式系统、脑机接口与智能硬件。</p>
+        <a class="cta" href="#timeline">浏览项目</a>
+        <dl class="counts">
+          <div><dt>课程实践</dt><dd>3</dd></div>
+          <div><dt>竞赛项目</dt><dd>3</dd></div>
+        </dl>
+      </div>
+      <figure class="hero-visual">
+        <img src="./assets/eeg-monitor.png" alt="电脑屏幕上运行的脑电波形监测界面">
+        <figcaption><span class="signal" aria-hidden="true"></span> 脑电 AIoT 智控终端 · 波形监测界面</figcaption>
+      </figure>
+    </section>
+
+    <section class="timeline" id="timeline" aria-labelledby="timeline-title">
+      <div class="timeline-heading">
+        <div><h2 id="timeline-title">项目时间线</h2><p>点击项目查看详情。</p></div>
+        <div class="controls" hidden>
+          <div class="filters" role="group" aria-label="筛选项目">
+            <button type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button type="button" data-filter="course" aria-pressed="false">课程实践</button>
+            <button type="button" data-filter="contest" aria-pressed="false">竞赛项目</button>
+          </div>
+          <label class="order"><span class="sr-only">时间排序</span><select id="order"><option value="desc">最新在前</option><option value="asc">最早在前</option></select></label>
+        </div>
+      </div>
+      <p class="sr-only" id="results" aria-live="polite"></p>
+      <ol class="entries" id="entries">
+        <li class="entry" data-type="contest" data-sort="202611">
+          <time datetime="2026-11">2026.11 <small>证书日期</small></time>
+          <details>
+            <summary><div class="row-text"><span class="type">竞赛项目</span><h3>基于 FPGA 的智能脑控轮椅系统</h3><p>全国大学生嵌入式芯片与系统设计竞赛 · FPGA 创新设计赛道</p></div><span class="award">全国总决赛三等奖</span><span class="expander" aria-hidden="true"></span></summary>
+            <div class="detail">
+              <p>团队围绕脑控轮椅设计了从信号采集到控制执行的系统，结合脑电信号处理与 FPGA 平台，把识别结果接入轮椅控制链路。</p>
+              <figure class="detail-image diagram"><img src="./assets/fpga-system.png" alt="脑控轮椅从信号采集、识别到执行的系统结构图" loading="lazy"><figcaption>智能脑控轮椅系统结构图</figcaption></figure>
+            </div>
+          </details>
+        </li>
+        <li class="entry" data-type="contest" data-sort="202608">
+          <time datetime="2026-08">2026.08 <small>全国总决赛</small></time>
+          <details>
+            <summary><div class="row-text"><span class="type">竞赛项目</span><h3>贯穿工业巡检与智能家居的脑电 AIoT 智控终端</h3><p>2026 年全国大学生物联网设计竞赛</p></div><span class="award">全国总决赛一等奖</span><span class="expander" aria-hidden="true"></span></summary>
+            <div class="detail">
+              <p>团队将多通道脑电采集与边缘推理集成到 RK3588 终端，在本地展示脑电波形、注意力和情绪结果，并通过涂鸦物联网平台联动巡检小车与智能家居设备。</p>
+              <figure class="detail-image rover"><img src="./assets/patrol-rover.png" alt="带有传感器和主控部件标注的履带式巡检小车" loading="lazy"><figcaption>团队制作的履带式巡检终端</figcaption></figure>
+              <a class="source" href="https://news.uestc.edu.cn/info/1004/43401.htm">查看电子科技大学获奖报道</a>
+            </div>
+          </details>
+        </li>
+        <li class="entry" data-type="course" data-sort="202602">
+          <time datetime="2026">2026 春 <small>2025–2026 学年第二学期</small></time>
+          <details>
+            <summary><div class="row-text"><span class="type">课程实践</span><h3>工程实践创新项目 III</h3><p>挑战性课程</p></div><span class="expander" aria-hidden="true"></span></summary>
+            <div class="detail"><dl class="facts"><div><dt>课程阶段</dt><dd>工创 III</dd></div><div><dt>学分</dt><dd>2</dd></div><div><dt>课程类别</dt><dd>集中实践教学</dd></div></dl></div>
+          </details>
+        </li>
+        <li class="entry" data-type="contest" data-sort="202512">
+          <time datetime="2025-12">2025.12 <small>年度总决赛</small></time>
+          <details>
+            <summary><div class="row-text"><span class="type">竞赛项目</span><h3>基于香橙派鲲鹏开发板的仿生机械臂异形物体分拣平台</h3><p>鲲鹏创新大赛 2025 年度总决赛</p></div><span class="award">高校赛道铜奖</span><span class="expander" aria-hidden="true"></span></summary>
+            <div class="detail"><p>团队以香橙派鲲鹏开发板为平台，围绕异形物体的分拣任务设计仿生机械臂系统。</p></div>
+          </details>
+        </li>
+        <li class="entry" data-type="course" data-sort="202509">
+          <time datetime="2025">2025 秋 <small>2025–2026 学年第一学期</small></time>
+          <details>
+            <summary><div class="row-text"><span class="type">课程实践</span><h3>工程实践创新项目 II</h3><p>集中实践教学</p></div><span class="expander" aria-hidden="true"></span></summary>
+            <div class="detail"><dl class="facts"><div><dt>课程阶段</dt><dd>工创 II</dd></div><div><dt>学分</dt><dd>2</dd></div><div><dt>课程类别</dt><dd>集中实践教学</dd></div></dl></div>
+          </details>
+        </li>
+        <li class="entry" data-type="course" data-sort="202502">
+          <time datetime="2025">2025 春 <small>2024–2025 学年第二学期</small></time>
+          <details>
+            <summary><div class="row-text"><span class="type">课程实践</span><h3>工程实践创新项目 I</h3><p>挑战性课程</p></div><span class="expander" aria-hidden="true"></span></summary>
+            <div class="detail"><dl class="facts"><div><dt>课程阶段</dt><dd>工创 I</dd></div><div><dt>学分</dt><dd>2</dd></div><div><dt>课程类别</dt><dd>集中实践教学</dd></div></dl></div>
+          </details>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>赖鹏旭 · 工程项目作品集</span><a href="#top">回到顶部</a></footer>
+</body>
+</html>
