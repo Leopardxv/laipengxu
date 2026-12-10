@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#faf9f5">
   <title>基于 FPGA 的智能脑控轮椅系统 · 赖鹏旭</title>
   <link rel="stylesheet" href="../styles.css?v=awards">
-  <link rel="stylesheet" href="../project.css?v=wheelchair-2026">
+  <link rel="stylesheet" href="../project.css?v=submissions">
 </head>
 <body>
   <main class="case-page">
@@ -23,6 +23,7 @@
           <p class="award">全国总决赛三等奖</p>
           <p class="case-context">全国大学生嵌入式芯片与系统设计竞赛 · FPGA 创新设计赛道</p>
           <p class="case-lede">这是一套面向手部操控困难人群的辅助出行原型。佩戴自制八通道脑电帽后，操作者通过注视屏幕上的闪烁目标选择方向或功能。高云 FPGA 负责脑电预处理、注视识别与指令确认，屏幕同步显示轮椅状态。</p>
+          <p class="case-demo-link"><a href="#demo">观看最终版演示</a></p>
         </div>
         <figure class="case-figure case-cover wheelchair-cover">
           <a href="../assets/projects/wheelchair-system-front.webp" aria-label="查看大图：脑控轮椅整机">
@@ -68,7 +69,7 @@
       <section class="case-section" id="validation">
         <h2>验证与结果</h2>
         <div class="case-content">
-          <dl class="wheel-results">
+          <dl class="case-metrics">
             <div><dt>五频识别准确率</dt><dd>88.3%</dd><dd class="metric-context">多受试者平均，2 秒窗</dd></div>
             <div><dt>五频 FBCCA 单窗处理</dt><dd>28.92 <small>ms</small></dd><dd class="metric-context">板测最长耗时，末样本到输出</dd></div>
             <div><dt>完整预处理吞吐</dt><dd>49.29<small> 倍</small></dd><dd class="metric-context">相对 RK3588，含通道检查</dd></div>
@@ -76,7 +77,7 @@
           <h3>算法选择与识别效果</h3>
           <p>报告表 2 对比了同为 2 秒窗的 CCA、FBCCA、TCRA 和 CNN。在该组多受试者对比中，FBCCA 为 88.3%，是四个方案中最高的。项目综合识别表现与采样等待时间，选用 FBCCA 和 2 秒窗。</p>
           <h3>板端性能与资源</h3>
-          <table class="wheel-benchmark">
+          <table class="case-data-table">
             <caption>报告表 6 的同项吞吐对照，单位为万标量样本/秒</caption>
             <thead><tr><th scope="col">处理项目</th><th scope="col">RK3588</th><th scope="col">ACG720</th></tr></thead>
             <tbody>
@@ -90,16 +91,16 @@
       </section>
 
       <section class="case-section">
-        <h2>演示视频</h2>
+        <h2 id="demo">演示视频</h2>
         <div class="case-content">
-          <p class="case-note">来自项目演示的无声节选，可在网页直接播放。</p>
+          <p class="case-note">完整参赛提交版，约 2 分 59 秒，保留原声。</p>
           <div class="case-videos">
             <figure class="case-video">
-              <video controls playsinline preload="none" poster="../assets/projects/wheelchair-ui.webp" aria-label="轮椅功能与速度界面演示">
-                <source src="../assets/project-media/wheelchair-interface.mp4" type="video/mp4">
-                <a href="../assets/project-media/wheelchair-interface.mp4">下载视频</a>
+              <video controls playsinline preload="none" poster="../assets/projects/wheelchair-system-front.webp" aria-label="脑控轮椅最终版演示">
+                <source src="../assets/project-media/wheelchair-final.mp4" type="video/mp4">
+                <a href="../assets/project-media/wheelchair-final.mp4">下载视频</a>
               </video>
-              <figcaption><strong>轮椅功能与速度界面演示</strong><span>从作品视频截取的操作界面片段。</span></figcaption>
+              <figcaption><strong>脑控轮椅最终版演示</strong><span>从系统组成讲到整机演示，包含方向、功能及速度页面和板端测试结果。</span></figcaption>
             </figure>
           </div>
         </div>

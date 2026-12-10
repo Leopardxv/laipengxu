@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#faf9f5">
   <title>贯穿工业巡检与智能家居的脑电 AIoT 智控终端 · 赖鹏旭</title>
   <link rel="stylesheet" href="../styles.css?v=awards">
-  <link rel="stylesheet" href="../project.css?v=project-dossier-2">
+  <link rel="stylesheet" href="../project.css?v=submissions">
 </head>
 <body>
   <main class="case-page">
@@ -21,8 +21,9 @@
           <p class="case-meta"><time datetime="2026-08">2026.08</time></p>
           <h1 id="case-title">贯穿工业巡检与智能家居的脑电 AIoT 智控终端</h1>
           <p class="award">全国总决赛一等奖</p>
-          <p class="case-context">全国大学生物联网设计竞赛</p>
-          <p class="case-lede">把脑电帽采集的人体状态变成能联动实际设备的物联网数据。系统由脑电帽、RK3588 边缘终端、涂鸦云和执行设备组成。两套原型演示分别联动工业巡检小车和家居氛围灯。</p>
+          <p class="case-context">第十三届全国大学生物联网设计竞赛 · 涂鸦智能赛题</p>
+          <p class="case-lede">这套作品把自制脑电帽变成可联动设备的物联网感知终端。RK3588 在本地分析注意力和情绪，涂鸦云负责同步状态和下发命令。同一套脑电终端既能按注意力变化调整巡检策略，也能把情绪状态映射成氛围灯的颜色和亮度。</p>
+          <p class="case-demo-link"><a href="#demo">观看参赛提交版演示</a></p>
         </div>
         <figure class="case-figure case-cover">
               <a href="../assets/projects/headset-bench.webp" aria-label="查看大图：项目演示中的脑电帽实拍，可见帽体、电极与连接线。">
@@ -31,48 +32,85 @@
               <figcaption>项目演示中的脑电帽实拍，可见帽体、电极与连接线。</figcaption>
             </figure>
       </header>
-      <section class="case-section">
+      <section class="case-section" id="requirements">
         <h2>题目与要求</h2>
         <div class="case-content">
-          <h3>竞赛要求</h3>
-          <p>2026 年全国大学生物联网设计竞赛要求提供具有实际应用价值的物联网设计方案和实物演示视频。</p>
-          <h3>项目目标</h3>
-          <p>现场展示佩戴端采集、终端显示和设备实际响应。巡检演示关注注意力变化对小车策略的影响，家居演示关注同一脑电状态如何转成灯具可处理的属性。</p>
+          <h3>竞赛任务</h3>
+          <p>项目参加 2026 年全国大学生物联网设计竞赛涂鸦智能赛题。竞赛要求提交具备实际应用价值的物联网设计方案和实物演示。作品围绕状态采集、设备接入和实际联动，以巡检和智能家居两个场景展示同一套脑电终端的复用。</p>
+          <h3>需要解决的问题</h3>
+          <p>巡检小车通常根据地图和预设任务执行路线。为了让车的行为适应现场人员的状态，项目验证持久的注意力变化能否调整路线、速度和避障余量。家居端则验证同一设备属性能否在灯具上触发颜色、亮度等变化。</p>
         </div>
       </section>
-      <section class="case-section">
+
+      <section class="case-section" id="pipeline">
         <h2>系统流程</h2>
         <div class="case-content">
-          <ol class="case-steps"><li><strong>脑电采集</strong><span>获取多通道 EEG 波形</span></li>
-            <li><strong>终端处理</strong><span>在 RK3588 上显示波形并进行边缘推理</span></li>
-            <li><strong>设备联动</strong><span>用 ROS 2 和物联网接口联动设备</span></li></ol>
+          <ol class="case-steps">
+            <li><strong>脑电采集</strong><span>自制脑电帽采集八通道信号</span></li>
+            <li><strong>边缘处理</strong><span>检查信号有效性，显示波形并推理状态</span></li>
+            <li><strong>云端同步</strong><span>通过涂鸦平台更新设备属性和下发命令</span></li>
+            <li><strong>执行反馈</strong><span>巡检车调整任务，氛围灯响应状态</span></li>
+          </ol>
+          <div class="case-supporting-figure">
+            <figure class="case-figure wide">
+              <a href="../assets/projects/aiot-submission-overview.webp" aria-label="查看大图：参赛报告图 3-1。脑电终端通过涂鸦云连接巡检车与氛围灯，并通过报告页面查看状态记录。">
+                <img src="../assets/projects/aiot-submission-overview.webp" alt="参赛报告图 3-1。脑电终端通过涂鸦云连接巡检车与氛围灯，并通过报告页面查看状态记录。" width="1161" height="653" loading="lazy" decoding="async">
+              </a>
+              <figcaption>参赛报告图 3-1。脑电终端通过涂鸦云连接巡检车与氛围灯，并通过报告页面查看状态记录。</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
-      <section class="case-section">
+
+      <section class="case-section" id="implementation">
         <h2>方案与实现</h2>
         <div class="case-content">
-          <h3>脑电帽与采集链路</h3>
-          <p>脑电帽的多个电极采集信号，数据送到边缘终端。终端显示各通道波形、频谱及信号状态，方便区分真正的状态变化与采集异常。设备照片展示了帽体、电极和连接线。</p>
-          <h3>边缘处理与状态发布</h3>
-          <p>RK3588 负责波形监测并运行状态推理。终端把注意力、情绪与信号有效性整理为物联网属性，在设备侧和云端之间同步。</p>
-          <h3>工业巡检联动</h3>
-          <p>巡检小车保留 ROS 2 的定位、导航和避障链路。报告中的策略用持续的状态变化调整巡检车速和任务范围，急停、避障与人工接管仍由原有机制处理。</p>
-          <h3>智能家居联动</h3>
-          <p>涂鸦云把同样的脑电状态映射到灯具数据，可改变颜色和亮度。灯具与小车是两套执行端，复用上游的脑电采集和状态识别。</p>
+          <h3>八通道脑电与边缘推理</h3>
+          <p>脑电帽由 3D 打印帽体、电极和采集电路组成。采集端检查窗口完整性、饱和、平直信号和异常振幅。RK3588 用约 10 秒的窗口算注意力，并在界面显示平滑后的趋势。情绪分支将八通道信号按模型要求重排，把 125 Hz 重采样到 200 Hz 后标准化，经 RKNN 在 NPU 上运行 EEG-Conformer，输出积极、中性和消极三类分数。</p>
+          <h3>设备状态与云端联动</h3>
+          <p>波形和推理留在边缘端。涂鸦云同步注意力、稳定情绪、信号有效性和控制状态。TuyaLink 负责设备属性的上报与下发，Cloud OpenAPI 负责将状态映射到其他设备。仪表盘与云连接分开运行，网络中断时本地显示和推理仍可继续。</p>
+          <h3>巡检小车与氛围灯</h3>
+          <p>巡检端由 A733、ROS 2/Nav2 和 STM32 底盘组成，负责地图定位、路径规划与运动执行。系统以持续的注意力变化调整安全、标准、完整三种路线，以及车速档和障碍物周围的避让余量。急停、雷达避障和人工接管优先。另一条通路把同样的状态发给 ESP32 灯具，验证颜色和亮度联动。</p>
+          <h3>语音交互与状态记录</h3>
+          <p>终端支持联网语音对话和断网后的本地模型回退。开启、关闭等明确指令走本地处理通路。报告页面独立于实时车灯控制，可按时间查看注意力变化和有效状态记录。</p>
         </div>
       </section>
-      <section class="case-section">
+
+      <section class="case-section" id="validation">
         <h2>验证与结果</h2>
         <div class="case-content">
-          <h3>演示与结果</h3>
-          <p>视频分别展示脑电帽硬件、情绪灯的颜色变化和巡检场地联动。该项目获全国大学生物联网设计竞赛全国总决赛一等奖。脑电状态指标用于交互原型演示。</p>
+          <dl class="case-metrics">
+            <div><dt>脑电采集</dt><dd>8 <small>通道</small></dd><dd class="metric-context">同一套采集链路服务两类场景</dd></div>
+            <div><dt>巡检策略</dt><dd>3 <small>种路线</small></dd><dd class="metric-context">安全、标准、完整三种任务</dd></div>
+            <div><dt>情绪识别</dt><dd>3 <small>类状态</small></dd><dd class="metric-context">积极、中性和消极</dd></div>
+          </dl>
+          <table class="case-data-table">
+            <caption>参赛设计报告第 5.2 节的测试记录摘要</caption>
+            <thead><tr><th scope="col">验证项</th><th scope="col">报告记录</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">注意力属性</th><td>完成 0–100 整数属性校验。</td></tr>
+              <tr><th scope="row">情绪稳定上报</th><td>完成基础验证，单次波动不立即切换。</td></tr>
+              <tr><th scope="row">巡检小车</th><td>三种路线已完成，地图、速度和避障参数完成整车联调。</td></tr>
+              <tr><th scope="row">灯具映射</th><td>完成 OpenAPI 联通和测试程序，验证状态到颜色、亮度等输出的映射。</td></tr>
+              <tr><th scope="row">异常与长时验证</th><td>实现 TuyaLink 断线重连。至少 2 小时的连续运行仍列为待测。</td></tr>
+            </tbody>
+          </table>
+          <p>参赛视频展示了佩戴、波形显示、巡检策略以及灯具联动。报告将注意力和情绪定义为原型交互用的状态量，个体阈值与跨场景表现仍需更多测试。</p>
         </div>
       </section>
+
       <section class="case-section">
-        <h2>演示视频</h2>
+        <h2 id="demo">演示视频</h2>
         <div class="case-content">
-          <p class="case-note">来自项目演示的无声节选，可在网页直接播放。</p>
+          <p class="case-note">先看参赛提交版，也可单独查看脑电帽、氛围灯和巡检三段无声演示。</p>
           <div class="case-videos">
+            <figure class="case-video">
+              <video controls playsinline preload="none" poster="../assets/projects/headset-and-monitor.webp" aria-label="脑电 AIoT 智控终端参赛提交版">
+                <source src="../assets/project-media/eeg-aiot-submission.mp4" type="video/mp4">
+                <a href="../assets/project-media/eeg-aiot-submission.mp4">下载视频</a>
+              </video>
+              <figcaption><strong>参赛提交版 · 约 7 分 17 秒</strong><span>依次介绍系统结构、脑电帽、状态管理平台、佩戴交互、巡检导航和灯具联动，保留原声。</span></figcaption>
+            </figure>
             <figure class="case-video">
               <video controls playsinline preload="none" poster="../assets/projects/headset-bench.webp" aria-label="脑电帽与终端概况">
                 <source src="../assets/project-media/eeg-headset.mp4" type="video/mp4">
@@ -101,6 +139,24 @@
         <h2>项目图集</h2>
         <div class="case-content">
           <div class="case-gallery">
+            <figure class="case-figure">
+              <a href="../assets/projects/aiot-edge-pipeline.webp" aria-label="查看大图：参赛报告中的边缘处理流程。有效性检查之后，波形显示、注意力计算和情绪推理分别处理。">
+                <img src="../assets/projects/aiot-edge-pipeline.webp" alt="参赛报告中的边缘处理流程。有效性检查之后，波形显示、注意力计算和情绪推理分别处理。" width="1400" height="788" loading="lazy" decoding="async">
+              </a>
+              <figcaption>参赛报告中的边缘处理流程。有效性检查之后，波形显示、注意力计算和情绪推理分别处理。</figcaption>
+            </figure>
+            <figure class="case-figure">
+              <a href="../assets/projects/aiot-cloud-architecture.webp" aria-label="查看大图：TuyaLink 与 Cloud OpenAPI 双通路。前者同步状态与命令，后者用于跨设备控制。">
+                <img src="../assets/projects/aiot-cloud-architecture.webp" alt="TuyaLink 与 Cloud OpenAPI 双通路。前者同步状态与命令，后者用于跨设备控制。" width="1400" height="788" loading="lazy" decoding="async">
+              </a>
+              <figcaption>TuyaLink 与 Cloud OpenAPI 双通路。前者同步状态与命令，后者用于跨设备控制。</figcaption>
+            </figure>
+            <figure class="case-figure">
+              <a href="../assets/projects/aiot-rover-architecture.webp" aria-label="查看大图：巡检车技术框图。从雷达、定位和导航到 STM32 电机控制。">
+                <img src="../assets/projects/aiot-rover-architecture.webp" alt="巡检车技术框图。从雷达、定位和导航到 STM32 电机控制。" width="681" height="1014" loading="lazy" decoding="async">
+              </a>
+              <figcaption>巡检车技术框图。从雷达、定位和导航到 STM32 电机控制。</figcaption>
+            </figure>
             <figure class="case-figure">
               <a href="../assets/projects/headset-and-monitor.webp" aria-label="查看大图：采集和监测终端实拍。">
                 <img src="../assets/projects/headset-and-monitor.webp" alt="脑电帽旁连接的采集和监测终端" width="900" height="506" loading="lazy" decoding="async">
@@ -146,7 +202,7 @@
         <h2>资料与文档</h2>
         <div class="case-content">
           <p><a href="../assets/project-docs/eeg-aiot-brief.pdf">查看项目技术简报（PDF）</a></p>
-          <p class="case-note">依据现有材料整理的公开版，包含任务、实现和验证记录。</p>
+          <p class="case-note">依据最终参赛设计报告整理，包含架构、主要功能和第 5.2 节测试记录摘要。</p>
           <ul class="case-source-list">
             <li><a href="https://iot.sjtu.edu.cn/ueditor/net/upload/file/20260326/6391013243710844328303068.pdf">2026 年全国大学生物联网设计竞赛章程</a></li>
             <li><a href="https://iot.sjtu.edu.cn/show.aspx?flag=0&amp;info_id=474&amp;info_lb=36">参赛作品提交与演示要求</a></li>
