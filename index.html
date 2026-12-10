@@ -4,33 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="赖鹏旭的个人主页。电子科技大学英才实验学院电子信息工程本科生，记录教育背景、竞赛项目与课程实践。">
-  <meta name="theme-color" content="#f9fafc">
+  <meta name="theme-color" content="#faf9f5">
   <title>赖鹏旭 · 个人主页</title>
-  <link rel="stylesheet" href="./styles.css?v=profile">
+  <link rel="stylesheet" href="./styles.css?v=personal">
 </head>
 <body id="top">
   <main class="page">
     <header class="profile" aria-labelledby="name">
-      <p class="handle">laipengxu</p>
-      <h1 id="name">赖鹏旭</h1>
-      <p class="affiliation"><span>电子科技大学英才实验学院</span><span class="degree">电子信息工程本科生</span></p>
-      <p class="bio">我关注脑电信号处理、脑机接口与嵌入式系统。我的课程与竞赛实践涉及脑电信号的采集与识别、端侧推理以及硬件控制。</p>
+      <div class="profile-copy">
+        <h1 id="name">赖鹏旭</h1>
+        <p class="roman-name" lang="en">Pengxu Lai</p>
+        <p class="bio">我在电子科技大学英才实验学院读电子信息工程，关注脑电信号处理和嵌入式开发。</p>
+        <p class="bio">我和队友做过脑控轮椅、脑电智控终端和机械臂分拣平台。</p>
+      </div>
+      <figure class="profile-figure">
+        <img src="./assets/eeg-workbench.webp" alt="接有电路板的笔记本电脑正在显示多通道脑电波形" width="800" height="458">
+        <figcaption>在脑电 AIoT 智控终端上查看波形</figcaption>
+      </figure>
     </header>
 
-    <section class="section" id="education" aria-labelledby="education-title">
-      <h2 id="education-title">教育背景</h2>
-      <div class="section-body education">
-        <div class="entry-heading">
-          <h3>电子科技大学 · 英才实验学院</h3>
-          <p class="date"><time datetime="2024">2024</time> 年入学</p>
-        </div>
-        <p class="meta">电子信息工程 · 本科</p>
-        <p>核心课程包括信号与系统、电磁场与波、数字信号处理、信息论与编码。</p>
-      </div>
-    </section>
-
     <section class="section" id="work" aria-labelledby="timeline">
-      <h2 id="timeline">项目经历</h2>
+      <h2 id="timeline">项目与竞赛</h2>
       <ol class="section-body projects" id="entries">
         <li class="entry" id="fpga-wheelchair">
           <article>
@@ -38,8 +32,7 @@
               <h3>基于 FPGA 的智能脑控轮椅系统</h3>
               <p class="date"><time datetime="2026-11">2026.11</time><small>证书日期</small></p>
             </div>
-            <p class="meta">全国大学生嵌入式芯片与系统设计竞赛 · FPGA 创新设计赛道</p>
-            <p class="award">全国总决赛三等奖</p>
+            <p class="meta">全国大学生嵌入式芯片与系统设计竞赛 · FPGA 创新设计赛道 · <strong class="award">全国总决赛三等奖</strong></p>
             <p>团队将脑电信号采集与识别接入 FPGA 控制链路，用识别结果控制轮椅。</p>
           </article>
         </li>
@@ -50,15 +43,8 @@
               <h3>贯穿工业巡检与智能家居的脑电 AIoT 智控终端</h3>
               <p class="date"><time datetime="2026-08">2026.08</time></p>
             </div>
-            <p class="meta">全国大学生物联网设计竞赛</p>
-            <p class="award">全国总决赛一等奖</p>
-            <div class="project-media">
-              <p>团队在 RK3588 上集成多通道脑电采集、波形监测与边缘推理，通过涂鸦物联网平台联动巡检小车和智能家居设备。</p>
-              <figure>
-                <img src="./assets/eeg-preview.webp" alt="脑电终端界面显示多通道波形及识别结果" width="480" height="275" loading="lazy">
-                <figcaption>脑电终端监测界面</figcaption>
-              </figure>
-            </div>
+            <p class="meta">全国大学生物联网设计竞赛 · <strong class="award">全国总决赛一等奖</strong></p>
+            <p>团队在 RK3588 上集成多通道脑电采集、波形监测与边缘推理，通过涂鸦物联网平台联动巡检小车和智能家居设备。</p>
           </article>
         </li>
 
@@ -78,8 +64,7 @@
               <h3>基于香橙派鲲鹏开发板的仿生机械臂异形物体分拣平台</h3>
               <p class="date"><time datetime="2025-12">2025.12</time></p>
             </div>
-            <p class="meta">鲲鹏创新大赛年度总决赛</p>
-            <p class="award">高校赛道铜奖</p>
+            <p class="meta">鲲鹏创新大赛年度总决赛 · <strong class="award">高校赛道铜奖</strong></p>
             <p>团队基于香橙派鲲鹏开发板，设计用于分拣异形物体的仿生机械臂系统。</p>
           </article>
         </li>
@@ -106,13 +91,22 @@
       </ol>
     </section>
 
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <h2 id="skills-title">技术技能</h2>
-      <dl class="section-body skills">
-        <div><dt>编程与分析</dt><dd>MATLAB、Python</dd></div>
-        <div><dt>硬件开发</dt><dd>嵌入式开发、PCB 设计、三维建模与打印</dd></div>
-      </dl>
-    </section>
+    <div class="background">
+      <section id="education" aria-labelledby="education-title">
+        <h2 id="education-title">教育背景</h2>
+        <p class="school">电子科技大学 · 英才实验学院</p>
+        <p class="meta"><time datetime="2024">2024</time> 年入学 · 电子信息工程本科</p>
+        <p>核心课程包括信号与系统、电磁场与波、数字信号处理、信息论与编码。</p>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">技术技能</h2>
+        <dl class="skills">
+          <div><dt>编程与分析</dt><dd>MATLAB、Python</dd></div>
+          <div><dt>硬件开发</dt><dd>嵌入式开发、PCB 设计、三维建模与打印</dd></div>
+        </dl>
+      </section>
+    </div>
   </main>
 </body>
 </html>
