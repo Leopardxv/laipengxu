@@ -19,7 +19,7 @@ body {
   overflow-wrap: break-word;
 }
 
-h1, h2, h3, p, figure, dl, dd { margin: 0; }
+h1, h2, h3, p, dl, dd { margin: 0; }
 
 .page {
   width: min(53rem, calc(100% - 4rem));
@@ -27,13 +27,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   padding-block: clamp(3rem, 8vw, 7rem) 4rem;
 }
 
-.profile {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
-  align-items: center;
-  gap: clamp(2rem, 6vw, 4rem);
-  padding-bottom: 2.65rem;
-}
+.profile { padding-bottom: 2.65rem; }
 
 h1 {
   font: 700 clamp(3.1rem, 7vw, 4.8rem)/1.05 var(--serif);
@@ -46,25 +40,8 @@ h1 {
   font: italic 1.45rem/1.3 Georgia, serif;
 }
 
-.bio { max-width: 29rem; }
+.bio { max-width: 39rem; }
 .bio + .bio { margin-top: .65rem; }
-
-.profile-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: 47% 50%;
-  background: #e9e7e1;
-}
-
-.profile-figure figcaption {
-  margin-top: .44rem;
-  color: var(--secondary);
-  font-size: .78rem;
-  line-height: 1.5;
-}
 
 .section, .background {
   border-top: 1px solid var(--rule);
@@ -139,11 +116,32 @@ h3 {
 .skills div + div { margin-top: .54rem; }
 .skills dt { color: var(--secondary); font-size: .88rem; line-height: 1.4; }
 
+a { color: var(--notice); text-underline-offset: .2em; }
+a:hover { color: var(--ink); }
+a:focus-visible { outline: 2px solid var(--notice); outline-offset: 4px; border-radius: .12rem; }
+
+.project-page h1 {
+  margin-block: 1.35rem 2rem;
+  font-size: clamp(2.2rem, 5vw, 3rem);
+}
+
+.project-details { border-top: 1px solid var(--rule); }
+
+.project-detail {
+  padding-block: 1.5rem;
+  scroll-margin-top: 1rem;
+}
+.project-detail + .project-detail { border-top: 1px solid var(--rule); }
+.project-detail h2 { margin: .3rem 0 .45rem; }
+.project-detail .date small { display: inline; margin-inline-start: .42rem; }
+.project-detail .meta + p { margin-top: .75rem; max-width: 39rem; }
+
+.project-details:has(.project-detail:target) > .project-detail:not(:target) { display: none; }
+.project-details:has(.project-detail:target) > .project-detail:target { border-top: 0; }
+
 @media (max-width: 650px) {
   .page { width: calc(100% - 2.5rem); padding-top: 2.6rem; }
-  .profile { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding-bottom: 1.65rem; }
-  .profile-figure { width: min(100%, 22rem); }
-  .profile-figure img { aspect-ratio: 16 / 9; }
+  .profile { padding-bottom: 1.65rem; }
   .section, .background { padding-block: 1.45rem; }
   .background { grid-template-columns: minmax(0, 1fr); gap: 1.45rem; }
 }
