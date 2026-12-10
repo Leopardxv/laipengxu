@@ -116,3 +116,37 @@
   .case-gallery, .case-related, .case-steps { grid-template-columns: minmax(0, 1fr); }
   .case-related a:nth-child(2) { text-align: left; }
 }
+
+.case-note {
+  margin-bottom: .8rem;
+  color: var(--secondary);
+  font-size: .86rem;
+}
+.case-videos {
+  display: grid;
+  gap: 1.2rem;
+}
+.case-video { margin: 0; }
+.case-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #1a231e;
+  border-radius: .35rem;
+  object-fit: contain;
+}
+.case-video figcaption {
+  margin-top: .45rem;
+  color: var(--secondary);
+  font-size: .84rem;
+}
+.case-video figcaption strong {
+  display: block;
+  color: var(--ink);
+  font-size: .96rem;
+}
+.case-source-list {
+  padding-inline-start: 1.2rem;
+  margin: .65rem 0 0;
+}
+.case-source-list li + li { margin-top: .28rem; }

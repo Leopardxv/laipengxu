@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="与队友开发面向 openEuler / Linux 教学的在线平台。学生可在浏览器里阅读教材、运行真实 Linux 命令，并在遇到报错时获得解释。">
+  <meta name="description" content="这是面向 openEuler / Linux 实践教学的网页平台。学生可以在同一网站读教材、打开真实终端、理解报错并回顾练习，教师可以看见练习记录和班级趋势。">
   <meta name="theme-color" content="#faf9f5">
   <title>工程实践创新项目 III · Linux 智能学习平台 · 赖鹏旭</title>
   <link rel="stylesheet" href="../styles.css?v=case-study">
-  <link rel="stylesheet" href="../project.css?v=gallery">
+  <link rel="stylesheet" href="../project.css?v=project-dossier-2">
 </head>
 <body>
   <main class="case-page">
@@ -21,10 +21,19 @@
           <p class="case-meta">2026 年春</p>
           <h1 id="case-title">工程实践创新项目 III · Linux 智能学习平台</h1>
           <p class="case-context">课程实践 · 挑战性课程 · 2 学分</p>
-          <p class="case-lede">与队友开发面向 openEuler / Linux 教学的在线平台。学生可在浏览器里阅读教材、运行真实 Linux 命令，并在遇到报错时获得解释。</p>
+          <p class="case-lede">这是面向 openEuler / Linux 实践教学的网页平台。学生可以在同一网站读教材、打开真实终端、理解报错并回顾练习，教师可以看见练习记录和班级趋势。</p>
         </div>
         <figure class="case-figure case-cover interface"><a href="../assets/projects/linux-terminal.webp" aria-label="查看大图：学生实训界面，左侧运行命令，右侧呈现辅导内容。"><img src="../assets/projects/linux-terminal.webp" alt="Linux 学习平台的在线终端与 AI 辅导面板" width="1180" height="783" fetchpriority="high" decoding="async"></a><figcaption>学生实训界面，左侧运行命令，右侧呈现辅导内容。</figcaption></figure>
       </header>
+      <section class="case-section">
+        <h2>题目与要求</h2>
+        <div class="case-content">
+          <h3>学生端</h3>
+          <p>提供数字教材、在线命令行、AI 辅导和学习记录。命令应能在实际 Linux 环境中执行，反馈应与学生当前操作相关。</p>
+          <h3>教师端</h3>
+          <p>将学习行为整理成可以查看的活动记录和统计。后端还需要管理用户、终端会话和数据存储。</p>
+        </div>
+      </section>
       <section class="case-section">
         <h2>系统流程</h2>
         <div class="case-content">
@@ -34,25 +43,52 @@
         </div>
       </section>
       <section class="case-section">
-        <h2>设计与实现</h2>
+        <h2>方案与实现</h2>
         <div class="case-content">
-          <h3>学生端</h3>
-          <p>浏览器通过 WebSocket 连接后端终端服务。独立容器提供可实际操作的 Linux 环境，平台将终端输出交给 AI 辅助解释，并支持查阅教材。</p>
-          <h3>教师端</h3>
-          <p>平台保留学生的操作与学习记录，并提供学情查看界面，便于老师了解练习进度。</p>
+          <h3>在线实训环境</h3>
+          <p>前端用浏览器终端组件显示交互，通过 WebSocket 连接后端。后端为用户提供相互隔离的 Docker 终端环境，终端的输出回到网页。</p>
+          <h3>数字教材与 AI 辅导</h3>
+          <p>教材页面按章节展示课程内容。学生可以将命令示例用于实训，AI 根据当前问题或终端输出解释错误，并给出下一步操作建议。</p>
+          <h3>记录与学情分析</h3>
+          <p>系统保留学习活动、命令与会话历史。教师界面把活动频次、练习记录和趋势整理成可读图表，便于继续检查学习过程。</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>验证与结果</h2>
+        <div class="case-content">
+          <h3>已展示功能</h3>
+          <p>课程提交保留了学生端、在线终端、教材、AI 问答和教师看板截图。仓库包含应用源码、架构说明和部署文档。</p>
         </div>
       </section>
       <section class="case-section">
         <h2>项目图集</h2>
         <div class="case-content">
-          <div class="case-gallery"><figure class="case-figure "><a href="../assets/projects/linux-textbook.webp" aria-label="查看大图：数字教材页面，方便边查阅边操作。"><img src="../assets/projects/linux-textbook.webp" alt="Linux 学习平台的数字教材阅读界面" width="1180" height="783" loading="lazy" decoding="async"></a><figcaption>数字教材页面，方便边查阅边操作。</figcaption></figure>
-            <figure class="case-figure "><a href="../assets/projects/linux-dashboard.webp" aria-label="查看大图：教师端的学情概览与图表。"><img src="../assets/projects/linux-dashboard.webp" alt="教师端平台中的学习状态统计图表" width="1180" height="783" loading="lazy" decoding="async"></a><figcaption>教师端的学情概览与图表。</figcaption></figure></div>
+          <div class="case-gallery">
+            <figure class="case-figure"><a href="../assets/projects/linux-textbook.webp" aria-label="查看大图：数字教材页面，方便边查阅边操作。"><img src="../assets/projects/linux-textbook.webp" alt="Linux 学习平台的数字教材阅读界面" width="1180" height="783" loading="lazy" decoding="async"></a><figcaption>数字教材页面，方便边查阅边操作。</figcaption></figure>
+            <figure class="case-figure"><a href="../assets/projects/linux-dashboard.webp" aria-label="查看大图：教师端的学情概览与图表。"><img src="../assets/projects/linux-dashboard.webp" alt="教师端平台中的学习状态统计图表" width="1180" height="783" loading="lazy" decoding="async"></a><figcaption>教师端的学情概览与图表。</figcaption></figure>
+            <figure class="case-figure">
+              <a href="../assets/projects/linux-qa.webp" aria-label="查看大图：学生 AI 学习界面，可以结合命令输出检查问题。">
+                <img src="../assets/projects/linux-qa.webp" alt="学生 AI 学习界面，可以结合命令输出检查问题。" width="1200" height="796" loading="lazy" decoding="async">
+              </a>
+              <figcaption>学生 AI 学习界面，可以结合命令输出检查问题。</figcaption>
+            </figure>
+            <figure class="case-figure">
+              <a href="../assets/projects/linux-playground.webp" aria-label="查看大图：Playground 在线终端练习区。">
+                <img src="../assets/projects/linux-playground.webp" alt="Playground 在线终端练习区。" width="1200" height="796" loading="lazy" decoding="async">
+              </a>
+              <figcaption>Playground 在线终端练习区。</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
       <section class="case-section">
-        <h2>相关资料</h2>
+        <h2>资料与文档</h2>
         <div class="case-content">
-          <p><a href="https://github.com/Leopardxv/GONGCHUANG">Linux 智能学习平台 GitHub 仓库</a></p>
+          <p><a href="../assets/project-docs/engineering-iii-brief.pdf">查看项目技术简报（PDF）</a></p>
+          <p class="case-note">依据现有材料整理的公开版，包含任务、实现和验证记录。</p>
+          <ul class="case-source-list">
+            <li><a href="https://github.com/Leopardxv/GONGCHUANG">Linux 智能学习平台 GitHub 仓库</a></li>
+          </ul>
         </div>
       </section>
     </article>

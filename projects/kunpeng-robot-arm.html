@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="团队把柔性机械臂装在移动底盘上，用于检测、夹取和分拣形状不规则的物体。该项目获得 2025 年鲲鹏创新大赛高校赛道铜奖。">
+  <meta name="description" content="这是一台能在场地里移动并抓取异形物体的分拣原型。设计报告把视觉检测、全向底盘和柔性触手组合起来，展示从识别目标到抓取、转运的过程。">
   <meta name="theme-color" content="#faf9f5">
   <title>基于香橙派鲲鹏开发板的仿生机械臂异形物体分拣平台 · 赖鹏旭</title>
   <link rel="stylesheet" href="../styles.css?v=case-study">
-  <link rel="stylesheet" href="../project.css?v=gallery">
+  <link rel="stylesheet" href="../project.css?v=project-dossier-2">
 </head>
 <body>
   <main class="case-page">
@@ -21,10 +21,19 @@
           <p class="case-meta"><time datetime="2025-12">2025.12</time></p>
           <h1 id="case-title">基于香橙派鲲鹏开发板的仿生机械臂异形物体分拣平台</h1>
           <p class="case-context">鲲鹏创新大赛年度总决赛 · <strong class="award">高校赛道铜奖</strong></p>
-          <p class="case-lede">团队把柔性机械臂装在移动底盘上，用于检测、夹取和分拣形状不规则的物体。该项目获得 2025 年鲲鹏创新大赛高校赛道铜奖。</p>
+          <p class="case-lede">这是一台能在场地里移动并抓取异形物体的分拣原型。设计报告把视觉检测、全向底盘和柔性触手组合起来，展示从识别目标到抓取、转运的过程。</p>
         </div>
         <figure class="case-figure case-cover"><a href="../assets/projects/arm-prototype.webp" aria-label="查看大图：设计报告中的移动分拣原型，柔性触手安装在小车上。"><img src="../assets/projects/arm-prototype.webp" alt="安装柔性仿生机械臂的移动小车原型" width="1180" height="885" fetchpriority="high" decoding="async"></a><figcaption>设计报告中的移动分拣原型，柔性触手安装在小车上。</figcaption></figure>
       </header>
+      <section class="case-section">
+        <h2>题目与要求</h2>
+        <div class="case-content">
+          <h3>赛道背景</h3>
+          <p>鲲鹏创新大赛面向基于鲲鹏技术的应用创新。作品以证书所列的香橙派鲲鹏开发板分拣项目参赛，获年度总决赛高校赛道铜奖。</p>
+          <h3>作品目标</h3>
+          <p>面对形状不规则的物体，原型需要能够发现目标、移动到可操作位置，再由机械臂完成取放。设计说明配套展示视觉、底盘和末端三部分。</p>
+        </div>
+      </section>
       <section class="case-section">
         <h2>系统流程</h2>
         <div class="case-content">
@@ -34,23 +43,70 @@
         </div>
       </section>
       <section class="case-section">
-        <h2>设计与实现</h2>
+        <h2>方案与实现</h2>
         <div class="case-content">
-          <h3>视觉与移动</h3>
-          <p>设计报告以香橙派为计算平台，结合 YOLO 目标识别、ROS 2 建图与导航，以及麦克纳姆轮底盘，把目标识别和车体移动连接起来。</p>
-          <h3>机械臂与末端</h3>
-          <p>末端采用柔性触手与承托机构，既能贴合异形目标，也能在移动时托住物体。配图展示设计报告中的原型与结构建模。</p>
+          <h3>感知与路径</h3>
+          <p>设计报告中使用 YOLO 进行目标检测，并结合雷达、惯性测量、SLAM 与 Nav2，形成建图、定位和移动控制链路。</p>
+          <h3>全向移动底盘</h3>
+          <p>麦克纳姆轮底盘可改变行进方向并在狭窄区域对准目标。移动与抓取分成独立模块，便于分别调试定位和末端动作。</p>
+          <h3>柔性机械结构</h3>
+          <p>末端采用仿生柔性触手与承托机构。触手贴合物体的外形，承托机构在抬起和搬运时辅助支撑。场地演示展示了不同形状物体的抓取和转运。</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>验证与结果</h2>
+        <div class="case-content">
+          <h3>原型与竞赛结果</h3>
+          <p>报告和展示视频保留了实物小车、柔性机械臂、建图及目标检测画面。页面展示的是原型和比赛项目资料，数值指标以原报告的测试条件为准。</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>演示视频</h2>
+        <div class="case-content">
+          <p class="case-note">来自项目演示的无声节选，可在网页直接播放。</p>
+          <div class="case-videos">
+            <figure class="case-video">
+              <video controls playsinline preload="none" poster="../assets/projects/arm-testing.webp" aria-label="分拣原型演示">
+                <source src="../assets/project-media/arm-sort-test.mp4" type="video/mp4">
+                <a href="../assets/project-media/arm-sort-test.mp4">下载视频</a>
+              </video>
+              <figcaption><strong>分拣原型演示</strong><span>原展示视频节选，查看小车和机械臂在测试场地中的动作。</span></figcaption>
+            </figure>
+          </div>
         </div>
       </section>
       <section class="case-section">
         <h2>项目图集</h2>
         <div class="case-content">
-          <div class="case-gallery"><figure class="case-figure "><a href="../assets/projects/arm-design.webp" aria-label="查看大图：柔性触手的三维模型。"><img src="../assets/projects/arm-design.webp" alt="仿生触手的三维建模预览" width="1180" height="756" loading="lazy" decoding="async"></a><figcaption>柔性触手的三维模型。</figcaption></figure>
-            <figure class="case-figure "><a href="../assets/projects/arm-testing.webp" aria-label="查看大图：项目报告中的室内分拣场地。"><img src="../assets/projects/arm-testing.webp" alt="机械臂小车和不同颜色形状的测试物体" width="1180" height="664" loading="lazy" decoding="async"></a><figcaption>项目报告中的室内分拣场地。</figcaption></figure>
-            <figure class="case-figure wide"><a href="../assets/projects/arm-controller.webp" aria-label="查看大图：项目报告记录的底盘控制板。"><img src="../assets/projects/arm-controller.webp" alt="机器人底盘电子控制板" width="843" height="858" loading="lazy" decoding="async"></a><figcaption>项目报告记录的底盘控制板。</figcaption></figure></div>
+          <div class="case-gallery">
+            <figure class="case-figure"><a href="../assets/projects/arm-design.webp" aria-label="查看大图：柔性触手的三维模型。"><img src="../assets/projects/arm-design.webp" alt="仿生触手的三维建模预览" width="1180" height="756" loading="lazy" decoding="async"></a><figcaption>柔性触手的三维模型。</figcaption></figure>
+            <figure class="case-figure"><a href="../assets/projects/arm-testing.webp" aria-label="查看大图：项目报告中的室内分拣场地。"><img src="../assets/projects/arm-testing.webp" alt="机械臂小车和不同颜色形状的测试物体" width="1180" height="664" loading="lazy" decoding="async"></a><figcaption>项目报告中的室内分拣场地。</figcaption></figure>
+            <figure class="case-figure"><a href="../assets/projects/arm-controller.webp" aria-label="查看大图：项目报告记录的底盘控制板。"><img src="../assets/projects/arm-controller.webp" alt="机器人底盘电子控制板" width="843" height="858" loading="lazy" decoding="async"></a><figcaption>项目报告记录的底盘控制板。</figcaption></figure>
+            <figure class="case-figure">
+              <a href="../assets/projects/robot-arm-detection.webp" aria-label="查看大图：设计报告中的异形目标视觉检测画面。">
+                <img src="../assets/projects/robot-arm-detection.webp" alt="设计报告中的异形目标视觉检测画面。" width="1171" height="569" loading="lazy" decoding="async">
+              </a>
+              <figcaption>设计报告中的异形目标视觉检测画面。</figcaption>
+            </figure>
+            <figure class="case-figure">
+              <a href="../assets/projects/robot-arm-navigation.webp" aria-label="查看大图：设计报告中的场地建图界面。">
+                <img src="../assets/projects/robot-arm-navigation.webp" alt="设计报告中的场地建图界面。" width="1185" height="646" loading="lazy" decoding="async">
+              </a>
+              <figcaption>设计报告中的场地建图界面。</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
-
+      <section class="case-section">
+        <h2>资料与文档</h2>
+        <div class="case-content">
+          <p><a href="../assets/project-docs/kunpeng-robot-arm-brief.pdf">查看项目技术简报（PDF）</a></p>
+          <p class="case-note">依据现有材料整理的公开版，包含任务、实现和验证记录。</p>
+          <ul class="case-source-list">
+            <li><a href="https://www-file.huawei.com/dam/asset/view/85d6b50aff38466793b110cbb281c0de.pdf#page=56">鲲鹏创新大赛 2025 赛事背景（华为）</a></li>
+          </ul>
+        </div>
+      </section>
     </article>
     <nav class="case-related" aria-label="其他项目">
       <a href="./engineering-ii.html"><small>上一项</small>工程实践创新项目 II · 电子时钟与双轮平衡小车</a>

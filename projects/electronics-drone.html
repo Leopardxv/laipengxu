@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="2025 年电赛无人机实践，围绕室内定位和四旋翼飞控开展联调。项目材料包括 PX4 飞控固件、UWB 定位相关文件、测试程序和飞行日志。">
+  <meta name="description" content="这是一套面向电赛的室内四旋翼验证平台。项目把 PX4 飞控、UWB 室内定位、地面调试和飞行日志放到一起，验证无 GPS 场地中的基本飞行流程。">
   <meta name="theme-color" content="#faf9f5">
   <title>电赛无人机 · 赖鹏旭</title>
   <link rel="stylesheet" href="../styles.css?v=case-study">
-  <link rel="stylesheet" href="../project.css?v=gallery">
+  <link rel="stylesheet" href="../project.css?v=project-dossier-2">
 </head>
 <body>
   <main class="case-page">
@@ -21,10 +21,19 @@
           <p class="case-meta"><time datetime="2025-06">2025.06</time>–<time datetime="2025-07">07</time></p>
           <h1 id="case-title">电赛无人机</h1>
           <p class="case-context">电子设计竞赛实践</p>
-          <p class="case-lede">2025 年电赛无人机实践，围绕室内定位和四旋翼飞控开展联调。项目材料包括 PX4 飞控固件、UWB 定位相关文件、测试程序和飞行日志。</p>
+          <p class="case-lede">这是一套面向电赛的室内四旋翼验证平台。项目把 PX4 飞控、UWB 室内定位、地面调试和飞行日志放到一起，验证无 GPS 场地中的基本飞行流程。</p>
         </div>
         <figure class="case-figure case-cover"><a href="../assets/projects/drone-test.webp" aria-label="查看大图：四旋翼在室内场地调试，截自项目试飞记录。"><img src="../assets/projects/drone-test.webp" alt="室内场地和放在试飞平台上的四旋翼" width="770" height="377" fetchpriority="high" decoding="async"></a><figcaption>四旋翼在室内场地调试，截自项目试飞记录。</figcaption></figure>
       </header>
+      <section class="case-section">
+        <h2>题目与要求</h2>
+        <div class="case-content">
+          <h3>项目验证任务</h3>
+          <p>在室内测试场地联调飞控与定位数据，检查起飞、悬停和降落流程，并保留日志用于复盘。</p>
+          <h3>赛题参考</h3>
+          <p>资料中收录的 2025 年电赛 H 题要求多旋翼在指定网格内巡查，规划航线、避开禁飞区，并识别、记录和回传巡查结果。这里将 H 题列作赛题参考，现有材料仅能确认下述原型联调。</p>
+        </div>
+      </section>
       <section class="case-section">
         <h2>系统流程</h2>
         <div class="case-content">
@@ -34,21 +43,63 @@
         </div>
       </section>
       <section class="case-section">
-        <h2>设计与实现</h2>
+        <h2>方案与实现</h2>
         <div class="case-content">
-          <h3>室内定位与飞控</h3>
-          <p>项目使用 PX4 飞控，结合 UWB 位置信息开展室内飞行测试。地面站用于查看飞控姿态与状态，项目还保留了用于复盘的飞行日志。</p>
-          <h3>验证流程</h3>
-          <p>现有测试程序覆盖起飞、稳定悬停和降落。场地测试画面和地面站画面分别展示了实体系统与调试端。</p>
+          <h3>飞行平台</h3>
+          <p>四旋翼采用 PX4 飞控，地面站用于观察姿态和检查设备状态。调试从台架和场地检查开始，再进入基本飞行流程。</p>
+          <h3>室内定位</h3>
+          <p>UWB 用于获取位置数据。联调程序处理定位消息与上位机通信，使位置、飞控状态和测试时间可以在日志中对照。</p>
+          <h3>测试流程</h3>
+          <p>测试记录按起飞、稳定悬停与降落整理。视频展示室内场地和飞行平台，地面站图展示姿态查看界面。</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>验证与结果</h2>
+        <div class="case-content">
+          <h3>现有记录</h3>
+          <p>保留了室内联调视频、飞控日志、UWB 相关工程文件和测试脚本。赛题提交结果、正式评分和获奖情况暂无可核实记录。</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>演示视频</h2>
+        <div class="case-content">
+          <p class="case-note">来自项目演示的无声节选，可在网页直接播放。</p>
+          <div class="case-videos">
+            <figure class="case-video">
+              <video controls playsinline preload="none" poster="../assets/projects/drone-test.webp" aria-label="室内场地测试">
+                <source src="../assets/project-media/drone-indoor-test.mp4" type="video/mp4">
+                <a href="../assets/project-media/drone-indoor-test.mp4">下载视频</a>
+              </video>
+              <figcaption><strong>室内场地测试</strong><span>从原始演示中截取的室内测试片段。</span></figcaption>
+            </figure>
+          </div>
         </div>
       </section>
       <section class="case-section">
         <h2>项目图集</h2>
         <div class="case-content">
-          <div class="case-gallery"><figure class="case-figure wide"><a href="../assets/projects/drone-ground-station.webp" aria-label="查看大图：地面站姿态视图，用于检查飞控状态。"><img src="../assets/projects/drone-ground-station.webp" alt="地面站界面中的飞行器姿态示意" width="810" height="551" loading="lazy" decoding="async"></a><figcaption>地面站姿态视图，用于检查飞控状态。</figcaption></figure></div>
+          <div class="case-gallery">
+            <figure class="case-figure"><a href="../assets/projects/drone-ground-station.webp" aria-label="查看大图：地面站姿态视图，用于检查飞控状态。"><img src="../assets/projects/drone-ground-station.webp" alt="地面站界面中的飞行器姿态示意" width="810" height="551" loading="lazy" decoding="async"></a><figcaption>地面站姿态视图，用于检查飞控状态。</figcaption></figure>
+            <figure class="case-figure">
+              <a href="../assets/projects/drone-ground-control.webp" aria-label="查看大图：室内场地记录，画面中央是四旋翼与测试平台。">
+                <img src="../assets/projects/drone-ground-control.webp" alt="室内场地记录，画面中央是四旋翼与测试平台。" width="702" height="323" loading="lazy" decoding="async">
+              </a>
+              <figcaption>室内场地记录，画面中央是四旋翼与测试平台。</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
-
+      <section class="case-section">
+        <h2>资料与文档</h2>
+        <div class="case-content">
+          <p><a href="../assets/project-docs/electronics-drone-brief.pdf">查看项目技术简报（PDF）</a></p>
+          <p class="case-note">依据现有材料整理的公开版，包含任务、实现和验证记录。</p>
+          <ul class="case-source-list">
+            <li><a href="https://www.dxsjs.sdu.edu.cn/info/1003/2014.htm">2025 年全国大学生电子设计竞赛赛题公示</a></li>
+            <li><a href="https://nuedc.org/problems/2025_H%E9%A2%98_%E9%87%8E%E7%94%9F%E5%8A%A8%E7%89%A9%E5%B7%A1%E6%9F%A5%E7%B3%BB%E7%BB%9F.pdf">H 题《野生动物巡查系统》题面</a></li>
+          </ul>
+        </div>
+      </section>
     </article>
     <nav class="case-related" aria-label="其他项目">
       <a href="./engineering-i.html"><small>上一项</small>工程实践创新项目 I · 光通信原型</a>

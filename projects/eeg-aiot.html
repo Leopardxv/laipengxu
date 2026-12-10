@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="团队将多通道脑电监测与边缘推理集成到 RK3588 终端，把识别结果接到巡检小车与智能家居设备。项目获全国大学生物联网设计竞赛全国总决赛一等奖。">
+  <meta name="description" content="把脑电帽采集的人体状态变成能联动实际设备的物联网数据。系统由脑电帽、RK3588 边缘终端、涂鸦云和执行设备组成。两套原型演示分别联动工业巡检小车和家居氛围灯。">
   <meta name="theme-color" content="#faf9f5">
   <title>贯穿工业巡检与智能家居的脑电 AIoT 智控终端 · 赖鹏旭</title>
   <link rel="stylesheet" href="../styles.css?v=case-study">
-  <link rel="stylesheet" href="../project.css?v=gallery">
+  <link rel="stylesheet" href="../project.css?v=project-dossier-2">
 </head>
 <body>
   <main class="case-page">
@@ -21,10 +21,24 @@
           <p class="case-meta"><time datetime="2026-08">2026.08</time></p>
           <h1 id="case-title">贯穿工业巡检与智能家居的脑电 AIoT 智控终端</h1>
           <p class="case-context">全国大学生物联网设计竞赛 · <strong class="award">全国总决赛一等奖</strong></p>
-          <p class="case-lede">团队将多通道脑电监测与边缘推理集成到 RK3588 终端，把识别结果接到巡检小车与智能家居设备。项目获全国大学生物联网设计竞赛全国总决赛一等奖。</p>
+          <p class="case-lede">把脑电帽采集的人体状态变成能联动实际设备的物联网数据。系统由脑电帽、RK3588 边缘终端、涂鸦云和执行设备组成。两套原型演示分别联动工业巡检小车和家居氛围灯。</p>
         </div>
-        <figure class="case-figure case-cover"><a href="../assets/projects/aiot-monitor.webp" aria-label="查看大图：脑电终端开发现场，可见实时脑电波形与状态显示。"><img src="../assets/projects/aiot-monitor.webp" alt="电脑屏幕上运行的多通道脑电监测终端" width="1180" height="675" fetchpriority="high" decoding="async"></a><figcaption>脑电终端开发现场，可见实时脑电波形与状态显示。</figcaption></figure>
+        <figure class="case-figure case-cover">
+              <a href="../assets/projects/headset-bench.webp" aria-label="查看大图：项目演示中的脑电帽实拍，可见帽体、电极与连接线。">
+                <img src="../assets/projects/headset-bench.webp" alt="项目演示中的脑电帽实拍，可见帽体、电极与连接线。" width="900" height="506" fetchpriority="high" decoding="async">
+              </a>
+              <figcaption>项目演示中的脑电帽实拍，可见帽体、电极与连接线。</figcaption>
+            </figure>
       </header>
+      <section class="case-section">
+        <h2>题目与要求</h2>
+        <div class="case-content">
+          <h3>竞赛要求</h3>
+          <p>2026 年全国大学生物联网设计竞赛要求提供具有实际应用价值的物联网设计方案和实物演示视频。</p>
+          <h3>项目目标</h3>
+          <p>现场展示佩戴端采集、终端显示和设备实际响应。巡检演示关注注意力变化对小车策略的影响，家居演示关注同一脑电状态如何转成灯具可处理的属性。</p>
+        </div>
+      </section>
       <section class="case-section">
         <h2>系统流程</h2>
         <div class="case-content">
@@ -34,25 +48,109 @@
         </div>
       </section>
       <section class="case-section">
-        <h2>设计与实现</h2>
+        <h2>方案与实现</h2>
         <div class="case-content">
-          <h3>监测与识别</h3>
-          <p>终端实时展示多通道脑电波形、注意力与情绪相关结果，边缘端集成了相应的推理模块。</p>
-          <h3>两类应用</h3>
-          <p>巡检端通过 ROS 2 将注意力指标用于车速联动，智能家居端通过涂鸦物联网平台连接设备。两类演示共享脑电终端。</p>
+          <h3>脑电帽与采集链路</h3>
+          <p>脑电帽的多个电极采集信号，数据送到边缘终端。终端显示各通道波形、频谱及信号状态，方便区分真正的状态变化与采集异常。设备照片展示了帽体、电极和连接线。</p>
+          <h3>边缘处理与状态发布</h3>
+          <p>RK3588 负责波形监测并运行状态推理。终端把注意力、情绪与信号有效性整理为物联网属性，在设备侧和云端之间同步。</p>
+          <h3>工业巡检联动</h3>
+          <p>巡检小车保留 ROS 2 的定位、导航和避障链路。报告中的策略用持续的状态变化调整巡检车速和任务范围，急停、避障与人工接管仍由原有机制处理。</p>
+          <h3>智能家居联动</h3>
+          <p>涂鸦云把同样的脑电状态映射到灯具数据，可改变颜色和亮度。灯具与小车是两套执行端，复用上游的脑电采集和状态识别。</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>验证与结果</h2>
+        <div class="case-content">
+          <h3>演示与结果</h3>
+          <p>视频分别展示脑电帽硬件、情绪灯的颜色变化和巡检场地联动。该项目获全国大学生物联网设计竞赛全国总决赛一等奖。脑电状态指标用于交互原型演示。</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>演示视频</h2>
+        <div class="case-content">
+          <p class="case-note">来自项目演示的无声节选，可在网页直接播放。</p>
+          <div class="case-videos">
+            <figure class="case-video">
+              <video controls playsinline preload="none" poster="../assets/projects/headset-bench.webp" aria-label="脑电帽与终端概况">
+                <source src="../assets/project-media/eeg-headset.mp4" type="video/mp4">
+                <a href="../assets/project-media/eeg-headset.mp4">下载视频</a>
+              </video>
+              <figcaption><strong>脑电帽与终端概况</strong><span>先看帽体和电极，再看它与终端如何摆放和连接。</span></figcaption>
+            </figure>
+            <figure class="case-video">
+              <video controls playsinline preload="none" poster="../assets/projects/aiot-light-demo.webp" aria-label="情绪状态与氛围灯联动">
+                <source src="../assets/project-media/eeg-room-light.mp4" type="video/mp4">
+                <a href="../assets/project-media/eeg-room-light.mp4">下载视频</a>
+              </video>
+              <figcaption><strong>情绪状态与氛围灯联动</strong><span>画面同时保留脑电监测界面与灯具。</span></figcaption>
+            </figure>
+            <figure class="case-video">
+              <video controls playsinline preload="none" poster="../assets/projects/aiot-test-track.webp" aria-label="注意力与巡检小车联动">
+                <source src="../assets/project-media/eeg-patrol.mp4" type="video/mp4">
+                <a href="../assets/project-media/eeg-patrol.mp4">下载视频</a>
+              </video>
+              <figcaption><strong>注意力与巡检小车联动</strong><span>末段展示巡检场地及小车运行。</span></figcaption>
+            </figure>
+          </div>
         </div>
       </section>
       <section class="case-section">
         <h2>项目图集</h2>
         <div class="case-content">
-          <div class="case-gallery"><figure class="case-figure "><a href="../assets/projects/aiot-rover.webp" aria-label="查看大图：履带式巡检小车及主要硬件标注。"><img src="../assets/projects/aiot-rover.webp" alt="带有主控及传感器标注的履带式巡检小车" width="556" height="415" loading="lazy" decoding="async"></a><figcaption>履带式巡检小车及主要硬件标注。</figcaption></figure>
-            <figure class="case-figure "><a href="../assets/projects/aiot-integration.webp" aria-label="查看大图：项目材料中的脑电数据与涂鸦氛围灯对接示意。"><img src="../assets/projects/aiot-integration.webp" alt="涂鸦云平台与 ESP32-S3 氛围灯之间的通信示意图" width="586" height="381" loading="lazy" decoding="async"></a><figcaption>项目材料中的脑电数据与涂鸦氛围灯对接示意。</figcaption></figure></div>
+          <div class="case-gallery">
+            <figure class="case-figure">
+              <a href="../assets/projects/headset-and-monitor.webp" aria-label="查看大图：采集和监测终端实拍。">
+                <img src="../assets/projects/headset-and-monitor.webp" alt="脑电帽旁连接的采集和监测终端" width="900" height="506" loading="lazy" decoding="async">
+              </a>
+              <figcaption>采集与监测终端实拍，可见脑电帽在同一张测试台上。</figcaption>
+            </figure>
+            <figure class="case-figure">
+              <a href="../assets/projects/headset-electrodes.webp" aria-label="查看大图：脑电帽电极与固定结构近景。">
+                <img src="../assets/projects/headset-electrodes.webp" alt="脑电帽电极与固定结构近景。" width="900" height="506" loading="lazy" decoding="async">
+              </a>
+              <figcaption>脑电帽电极与固定结构近景。</figcaption>
+            </figure>
+            <figure class="case-figure">
+              <a href="../assets/projects/aiot-monitor.webp" aria-label="查看大图：采集终端的多通道实时波形和状态界面。">
+                <img src="../assets/projects/aiot-monitor.webp" alt="采集终端的多通道实时波形和状态界面。" width="1180" height="675" loading="lazy" decoding="async">
+              </a>
+              <figcaption>采集终端的多通道实时波形和状态界面。</figcaption>
+            </figure>
+            <figure class="case-figure">
+              <a href="../assets/projects/aiot-navigation-map.webp" aria-label="查看大图：巡检演示中的地图与路径界面。">
+                <img src="../assets/projects/aiot-navigation-map.webp" alt="巡检演示中的地图与路径界面。" width="900" height="506" loading="lazy" decoding="async">
+              </a>
+              <figcaption>巡检演示中的地图与路径界面。</figcaption>
+            </figure>
+            <figure class="case-figure">
+              <a href="../assets/projects/aiot-test-track.webp" aria-label="查看大图：巡检小车的室内测试场地。">
+                <img src="../assets/projects/aiot-test-track.webp" alt="巡检小车的室内测试场地。" width="900" height="506" loading="lazy" decoding="async">
+              </a>
+              <figcaption>巡检小车的室内测试场地。</figcaption>
+            </figure>
+            <figure class="case-figure">
+              <a href="../assets/projects/aiot-light-demo.webp" aria-label="查看大图：终端波形显示与氛围灯联动现场。">
+                <img src="../assets/projects/aiot-light-demo.webp" alt="终端波形显示与氛围灯联动现场。" width="900" height="506" loading="lazy" decoding="async">
+              </a>
+              <figcaption>终端波形显示与氛围灯联动现场。</figcaption>
+            </figure>
+            <figure class="case-figure"><a href="../assets/projects/aiot-rover.webp" aria-label="查看大图：履带式巡检小车及主要硬件标注。"><img src="../assets/projects/aiot-rover.webp" alt="带有主控及传感器标注的履带式巡检小车" width="556" height="415" loading="lazy" decoding="async"></a><figcaption>履带式巡检小车及主要硬件标注。</figcaption></figure>
+            <figure class="case-figure"><a href="../assets/projects/aiot-integration.webp" aria-label="查看大图：项目材料中的脑电数据与涂鸦氛围灯对接示意。"><img src="../assets/projects/aiot-integration.webp" alt="涂鸦云平台与 ESP32-S3 氛围灯之间的通信示意图" width="586" height="381" loading="lazy" decoding="async"></a><figcaption>项目材料中的脑电数据与涂鸦氛围灯对接示意。</figcaption></figure>
+          </div>
         </div>
       </section>
       <section class="case-section">
-        <h2>相关资料</h2>
+        <h2>资料与文档</h2>
         <div class="case-content">
-          <p><a href="https://news.uestc.edu.cn/info/1004/43401.htm">电子科技大学获奖报道</a></p>
+          <p><a href="../assets/project-docs/eeg-aiot-brief.pdf">查看项目技术简报（PDF）</a></p>
+          <p class="case-note">依据现有材料整理的公开版，包含任务、实现和验证记录。</p>
+          <ul class="case-source-list">
+            <li><a href="https://iot.sjtu.edu.cn/ueditor/net/upload/file/20260326/6391013243710844328303068.pdf">2026 年全国大学生物联网设计竞赛章程</a></li>
+            <li><a href="https://iot.sjtu.edu.cn/show.aspx?flag=0&amp;info_id=474&amp;info_lb=36">参赛作品提交与演示要求</a></li>
+            <li><a href="https://news.uestc.edu.cn/info/1004/43401.htm">电子科技大学获奖报道</a></li>
+          </ul>
         </div>
       </section>
     </article>

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="把操作者的注视意图转换成轮椅控制指令。团队使用 SSVEP 脑电信号识别注视目标，在 FPGA 上处理并确认指令，项目获得全国总决赛三等奖。">
+  <meta name="description" content="这是一套脑控轮椅竞赛原型。操作者佩戴脑电帽，注视屏幕上的目标，FPGA 识别与注视目标对应的脑电特征，再把选中的操作送到轮椅控制接口。">
   <meta name="theme-color" content="#faf9f5">
   <title>基于 FPGA 的智能脑控轮椅系统 · 赖鹏旭</title>
   <link rel="stylesheet" href="../styles.css?v=case-study">
-  <link rel="stylesheet" href="../project.css?v=gallery">
+  <link rel="stylesheet" href="../project.css?v=project-dossier-2">
 </head>
 <body>
   <main class="case-page">
@@ -21,10 +21,19 @@
           <p class="case-meta"><time datetime="2026-11">2026.11</time><small>证书日期</small></p>
           <h1 id="case-title">基于 FPGA 的智能脑控轮椅系统</h1>
           <p class="case-context">全国大学生嵌入式芯片与系统设计竞赛 · FPGA 创新设计赛道 · <strong class="award">全国总决赛三等奖</strong></p>
-          <p class="case-lede">把操作者的注视意图转换成轮椅控制指令。团队使用 SSVEP 脑电信号识别注视目标，在 FPGA 上处理并确认指令，项目获得全国总决赛三等奖。</p>
+          <p class="case-lede">这是一套脑控轮椅竞赛原型。操作者佩戴脑电帽，注视屏幕上的目标，FPGA 识别与注视目标对应的脑电特征，再把选中的操作送到轮椅控制接口。</p>
         </div>
         <figure class="case-figure case-cover"><a href="../assets/projects/wheelchair-prototype.webp" aria-label="查看大图：原型实拍，轮椅背部可见控制组件及连接线。"><img src="../assets/projects/wheelchair-prototype.webp" alt="装上控制组件的脑控轮椅背部" width="1180" height="885" fetchpriority="high" decoding="async"></a><figcaption>原型实拍，轮椅背部可见控制组件及连接线。</figcaption></figure>
       </header>
+      <section class="case-section">
+        <h2>题目与要求</h2>
+        <div class="case-content">
+          <h3>赛道任务</h3>
+          <p>FPGA 创新设计赛道考查可编程逻辑器件在完整系统中的应用，作品应能现场展示。项目将关键脑电处理和指令确认放在 FPGA 上运行。</p>
+          <h3>原型目标</h3>
+          <p>展示脑电输入、注视目标识别、指令确认和设备状态反馈，让方向、功能和速度等不同操作在界面上可以区分。</p>
+        </div>
+      </section>
       <section class="case-section">
         <h2>系统流程</h2>
         <div class="case-content">
@@ -34,26 +43,71 @@
         </div>
       </section>
       <section class="case-section">
-        <h2>设计与实现</h2>
+        <h2>方案与实现</h2>
         <div class="case-content">
-          <h3>屏幕交互</h3>
-          <p>交互界面将方向、功能和速度等操作组织在不同页面，用户注视相应目标时，系统把识别结果用于选择。</p>
-          <h3>从信号到执行</h3>
-          <p>FPGA 将采集、识别、指令确认与接口控制串起来。控制界面同时显示当前页面和设备状态。公开工程包含原始参赛归档与后续版本。</p>
+          <h3>采集与刺激界面</h3>
+          <p>脑电帽采集 EEG，屏幕提供不同频率的视觉刺激。操作者注视不同目标时，系统可根据稳态视觉诱发电位（SSVEP）的特征判断其选择。</p>
+          <h3>板端识别与确认</h3>
+          <p>FPGA 对采样数据进行滤波和频率评分，对识别结果进行稳定性检查和确认，再交由当前界面对应的指令路由。</p>
+          <h3>执行与状态反馈</h3>
+          <p>系统将确认后的选择接到方向、功能与速度控制。界面显示当前页面和执行状态，便于在联调时逐段检查识别、确认和执行链路。</p>
+          <h3>工程版本</h3>
+          <p>公开仓库保留参赛归档和后续修改。报告记录了模块验证和整机测试，公开仓库同时注明后续归档位流与现场版本的对应关系。</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>验证与结果</h2>
+        <div class="case-content">
+          <h3>作品记录</h3>
+          <p>展示视频可看到功能页和速度控制页的操作，项目获 FPGA 创新设计赛道全国总决赛三等奖。系统为竞赛原型，页面只归纳报告和演示记录。</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>演示视频</h2>
+        <div class="case-content">
+          <p class="case-note">来自项目演示的无声节选，可在网页直接播放。</p>
+          <div class="case-videos">
+            <figure class="case-video">
+              <video controls playsinline preload="none" poster="../assets/projects/wheelchair-ui.webp" aria-label="轮椅功能与速度界面演示">
+                <source src="../assets/project-media/wheelchair-interface.mp4" type="video/mp4">
+                <a href="../assets/project-media/wheelchair-interface.mp4">下载视频</a>
+              </video>
+              <figcaption><strong>轮椅功能与速度界面演示</strong><span>从作品视频截取的操作界面片段。</span></figcaption>
+            </figure>
+          </div>
         </div>
       </section>
       <section class="case-section">
         <h2>项目图集</h2>
         <div class="case-content">
-          <div class="case-gallery"><figure class="case-figure "><a href="../assets/projects/wheelchair-ui.webp" aria-label="查看大图：方向控制界面，显示四个方向及状态区。"><img src="../assets/projects/wheelchair-ui.webp" alt="轮椅方向控制的 HDMI 界面" width="1180" height="664" loading="lazy" decoding="async"></a><figcaption>方向控制界面，显示四个方向及状态区。</figcaption></figure>
-            <figure class="case-figure "><a href="../assets/projects/wheelchair-board.webp" aria-label="查看大图：参与原型联调的 FPGA 开发板。"><img src="../assets/projects/wheelchair-board.webp" alt="团队提交材料中的 FPGA 开发板正面" width="1180" height="885" loading="lazy" decoding="async"></a><figcaption>参与原型联调的 FPGA 开发板。</figcaption></figure>
-            <figure class="case-figure wide"><a href="../assets/projects/wheelchair-diagram.webp" aria-label="查看大图：项目报告的系统结构图。"><img src="../assets/projects/wheelchair-diagram.webp" alt="智能脑控轮椅从信号采集到控制执行的系统结构图" width="1180" height="885" loading="lazy" decoding="async"></a><figcaption>项目报告的系统结构图。</figcaption></figure></div>
+          <div class="case-gallery">
+            <figure class="case-figure"><a href="../assets/projects/wheelchair-ui.webp" aria-label="查看大图：方向控制界面，显示四个方向及状态区。"><img src="../assets/projects/wheelchair-ui.webp" alt="轮椅方向控制的 HDMI 界面" width="1180" height="664" loading="lazy" decoding="async"></a><figcaption>方向控制界面，显示四个方向及状态区。</figcaption></figure>
+            <figure class="case-figure"><a href="../assets/projects/wheelchair-board.webp" aria-label="查看大图：参与原型联调的 FPGA 开发板。"><img src="../assets/projects/wheelchair-board.webp" alt="团队提交材料中的 FPGA 开发板正面" width="1180" height="885" loading="lazy" decoding="async"></a><figcaption>参与原型联调的 FPGA 开发板。</figcaption></figure>
+            <figure class="case-figure"><a href="../assets/projects/wheelchair-diagram.webp" aria-label="查看大图：项目报告的系统结构图。"><img src="../assets/projects/wheelchair-diagram.webp" alt="智能脑控轮椅从信号采集到控制执行的系统结构图" width="1180" height="885" loading="lazy" decoding="async"></a><figcaption>项目报告的系统结构图。</figcaption></figure>
+            <figure class="case-figure">
+              <a href="../assets/projects/wheelchair-system-front.webp" aria-label="查看大图：提交材料中的轮椅整体视图。">
+                <img src="../assets/projects/wheelchair-system-front.webp" alt="提交材料中的轮椅整体视图。" width="720" height="960" loading="lazy" decoding="async">
+              </a>
+              <figcaption>提交材料中的轮椅整体视图。</figcaption>
+            </figure>
+            <figure class="case-figure">
+              <a href="../assets/projects/wheelchair-speed-panel.webp" aria-label="查看大图：速度与求助页面的界面设计。">
+                <img src="../assets/projects/wheelchair-speed-panel.webp" alt="速度与求助页面的界面设计。" width="1200" height="675" loading="lazy" decoding="async">
+              </a>
+              <figcaption>速度与求助页面的界面设计。</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
       <section class="case-section">
-        <h2>相关资料</h2>
+        <h2>资料与文档</h2>
         <div class="case-content">
-          <p><a href="https://github.com/DBW051333/FPGA-SSVEP-Wheelchair">团队项目 GitHub 仓库</a></p>
+          <p><a href="../assets/project-docs/fpga-wheelchair-brief.pdf">查看项目技术简报（PDF）</a></p>
+          <p class="case-note">依据现有材料整理的公开版，包含任务、实现和验证记录。</p>
+          <ul class="case-source-list">
+            <li><a href="https://www.xiyou.edu.cn/info/2104/86809.htm">FPGA 创新设计赛道通知</a></li>
+            <li><a href="https://github.com/DBW051333/FPGA-SSVEP-Wheelchair">团队公开工程与版本说明</a></li>
+          </ul>
         </div>
       </section>
     </article>

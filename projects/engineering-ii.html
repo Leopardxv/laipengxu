@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="工创 II 的两件作品分别是电子时钟与双轮自平衡小车。前者侧重嵌入式显示与交互，后者把姿态感知、运动控制和机械结构放在同一台原型上验证。">
+  <meta name="description" content="工创 II 做了两件嵌入式作品：带 OLED 显示与按键交互的电子时钟，以及用传感器反馈维持平衡的双轮小车。两件作品都有实物演示。">
   <meta name="theme-color" content="#faf9f5">
   <title>工程实践创新项目 II · 电子时钟与双轮平衡小车 · 赖鹏旭</title>
   <link rel="stylesheet" href="../styles.css?v=case-study">
-  <link rel="stylesheet" href="../project.css?v=gallery">
+  <link rel="stylesheet" href="../project.css?v=project-dossier-2">
 </head>
 <body>
   <main class="case-page">
@@ -21,10 +21,19 @@
           <p class="case-meta">2025 年秋</p>
           <h1 id="case-title">工程实践创新项目 II · 电子时钟与双轮平衡小车</h1>
           <p class="case-context">课程实践 · 集中实践教学 · 2 学分</p>
-          <p class="case-lede">工创 II 的两件作品分别是电子时钟与双轮自平衡小车。前者侧重嵌入式显示与交互，后者把姿态感知、运动控制和机械结构放在同一台原型上验证。</p>
+          <p class="case-lede">工创 II 做了两件嵌入式作品：带 OLED 显示与按键交互的电子时钟，以及用传感器反馈维持平衡的双轮小车。两件作品都有实物演示。</p>
         </div>
         <figure class="case-figure case-cover"><a href="../assets/projects/balance-car.webp" aria-label="查看大图：双轮平衡小车实物，截自课程演示。"><img src="../assets/projects/balance-car.webp" alt="带透明车身和两侧驱动轮的自平衡小车" width="570" height="540" fetchpriority="high" decoding="async"></a><figcaption>双轮平衡小车实物，截自课程演示。</figcaption></figure>
       </header>
+      <section class="case-section">
+        <h2>题目与要求</h2>
+        <div class="case-content">
+          <h3>电子时钟</h3>
+          <p>在 OLED 上显示时间，并通过按键完成查看与设置。提交时用实物展示显示与操作过程。</p>
+          <h3>双轮平衡小车</h3>
+          <p>在双轮底盘上采集姿态与轮速，驱动两侧电机，使车身能维持直立，并对运动指令作出响应。</p>
+        </div>
+      </section>
       <section class="case-section">
         <h2>系统流程</h2>
         <div class="case-content">
@@ -34,27 +43,68 @@
         </div>
       </section>
       <section class="case-section">
-        <h2>设计与实现</h2>
+        <h2>方案与实现</h2>
         <div class="case-content">
           <h3>电子时钟</h3>
-          <p>通过 OLED 显示时间，在课程作品上验证显示和操作界面。</p>
-          <h3>双轮平衡小车</h3>
-          <p>小车采集姿态与轮速反馈，并以闭环控制维持车身平衡。项目文件中包含 PCB 工程和车身顶盖、底座的结构模型。</p>
-          <h3>我的工作</h3>
-          <p>独立制作双轮平衡小车，完成 PCB 和车身结构设计，并调试控制程序。</p>
+          <p>将时间显示、设置界面和按键操作做成一个完整终端。OLED 界面把读数和设置反馈放在同一块屏幕上，实物视频包含按键切换画面。</p>
+          <h3>平衡闭环</h3>
+          <p>用 MPU6050 获取车身姿态，用编码器获取轮速。控制程序结合姿态与速度反馈，持续调整电机输出，修正车身倾斜与运动状态。</p>
+          <h3>机械与电路</h3>
+          <p>PCB 将传感、控制和电机接口接在一起。公开工程保留了电路工程及底座、顶盖的结构模型，可以对照实物查看各模块的安装位置。</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>验证与结果</h2>
+        <div class="case-content">
+          <h3>实物演示</h3>
+          <p>视频分别记录了电子时钟的按键操作，以及小车从受到轻微扰动到继续调整姿态的过程。工程文件和场地演示作为补充材料。</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>演示视频</h2>
+        <div class="case-content">
+          <p class="case-note">来自项目演示的无声节选，可在网页直接播放。</p>
+          <div class="case-videos">
+            <figure class="case-video">
+              <video controls playsinline preload="none" poster="../assets/projects/balance-car.webp" aria-label="双轮小车平衡演示">
+                <source src="../assets/project-media/balance-stability.mp4" type="video/mp4">
+                <a href="../assets/project-media/balance-stability.mp4">下载视频</a>
+              </video>
+              <figcaption><strong>双轮小车平衡演示</strong><span>查看小车在轻微扰动之后如何调整车身姿态。</span></figcaption>
+            </figure>
+            <figure class="case-video">
+              <video controls playsinline preload="none" poster="../assets/projects/electronic-clock.webp" aria-label="电子时钟实物操作">
+                <source src="../assets/project-media/clock-controls.mp4" type="video/mp4">
+                <a href="../assets/project-media/clock-controls.mp4">下载视频</a>
+              </video>
+              <figcaption><strong>电子时钟实物操作</strong><span>查看 OLED 界面与按键操作。</span></figcaption>
+            </figure>
+          </div>
         </div>
       </section>
       <section class="case-section">
         <h2>项目图集</h2>
         <div class="case-content">
-          <div class="case-gallery"><figure class="case-figure "><a href="../assets/projects/electronic-clock.webp" aria-label="查看大图：电子时钟实物，可看到 OLED 和操作按键。"><img src="../assets/projects/electronic-clock.webp" alt="装有 OLED 显示屏的电子时钟电路板" width="960" height="960" loading="lazy" decoding="async"></a><figcaption>电子时钟实物，可看到 OLED 和操作按键。</figcaption></figure>
-            <figure class="case-figure "><a href="../assets/projects/balance-track.webp" aria-label="查看大图：课程材料中记录的小车场地演示。"><img src="../assets/projects/balance-track.webp" alt="行驶在印有赛道图案的地垫上的小车" width="1000" height="562" loading="lazy" decoding="async"></a><figcaption>课程材料中记录的小车场地演示。</figcaption></figure></div>
+          <div class="case-gallery">
+            <figure class="case-figure"><a href="../assets/projects/electronic-clock.webp" aria-label="查看大图：电子时钟实物，可看到 OLED 和操作按键。"><img src="../assets/projects/electronic-clock.webp" alt="装有 OLED 显示屏的电子时钟电路板" width="960" height="960" loading="lazy" decoding="async"></a><figcaption>电子时钟实物，可看到 OLED 和操作按键。</figcaption></figure>
+            <figure class="case-figure"><a href="../assets/projects/balance-track.webp" aria-label="查看大图：课程材料中记录的小车场地演示。"><img src="../assets/projects/balance-track.webp" alt="行驶在印有赛道图案的地垫上的小车" width="1000" height="562" loading="lazy" decoding="async"></a><figcaption>课程材料中记录的小车场地演示。</figcaption></figure>
+            <figure class="case-figure">
+              <a href="../assets/projects/balance-motion.webp" aria-label="查看大图：双轮平衡小车在试验台上的实物画面。">
+                <img src="../assets/projects/balance-motion.webp" alt="双轮平衡小车在试验台上的实物画面。" width="900" height="506" loading="lazy" decoding="async">
+              </a>
+              <figcaption>双轮平衡小车在试验台上的实物画面。</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
       <section class="case-section">
-        <h2>相关资料</h2>
+        <h2>资料与文档</h2>
         <div class="case-content">
-          <p><a href="https://github.com/Leopardxv/A-two-wheel-balanced-car">双轮平衡小车 GitHub 仓库</a></p>
+          <p><a href="../assets/project-docs/engineering-ii-brief.pdf">查看项目技术简报（PDF）</a></p>
+          <p class="case-note">依据现有材料整理的公开版，包含任务、实现和验证记录。</p>
+          <ul class="case-source-list">
+            <li><a href="https://github.com/Leopardxv/A-two-wheel-balanced-car">双轮平衡小车 GitHub 仓库</a></li>
+          </ul>
         </div>
       </section>
     </article>

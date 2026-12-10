@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="这是一套工创 I 的光通信教学原型。团队验证了短消息能通过光链路在发送端和接收端之间传输，并把收到的内容显示在 OLED 上。">
+  <meta name="description" content="这是一套课程用的光通信原型。它把输入的数据变成光信号，在另一端恢复成字符，再用 OLED 显示。作品有独立的发射端和接收端，可以直接观察输入与输出是否一致。">
   <meta name="theme-color" content="#faf9f5">
   <title>工程实践创新项目 I · 光通信原型 · 赖鹏旭</title>
   <link rel="stylesheet" href="../styles.css?v=case-study">
-  <link rel="stylesheet" href="../project.css?v=gallery">
+  <link rel="stylesheet" href="../project.css?v=project-dossier-2">
 </head>
 <body>
   <main class="case-page">
@@ -21,10 +21,19 @@
           <p class="case-meta">2025 年春</p>
           <h1 id="case-title">工程实践创新项目 I · 光通信原型</h1>
           <p class="case-context">课程实践 · 挑战性课程 · 2 学分</p>
-          <p class="case-lede">这是一套工创 I 的光通信教学原型。团队验证了短消息能通过光链路在发送端和接收端之间传输，并把收到的内容显示在 OLED 上。</p>
+          <p class="case-lede">这是一套课程用的光通信原型。它把输入的数据变成光信号，在另一端恢复成字符，再用 OLED 显示。作品有独立的发射端和接收端，可以直接观察输入与输出是否一致。</p>
         </div>
         <figure class="case-figure case-cover"><a href="../assets/projects/optical-receiver.webp" aria-label="查看大图：接收端外壳，来自课程报告中的结构模型。"><img src="../assets/projects/optical-receiver.webp" alt="光通信接收端外壳的三维模型" width="426" height="341" fetchpriority="high" decoding="async"></a><figcaption>接收端外壳，来自课程报告中的结构模型。</figcaption></figure>
       </header>
+      <section class="case-section">
+        <h2>题目与要求</h2>
+        <div class="case-content">
+          <h3>基本任务</h3>
+          <p>发出一个字节，接收端恢复该字节，并在屏幕上正确显示。</p>
+          <h3>扩展任务</h3>
+          <p>传输四个 ASCII 字节。课程还要求区分单次发送和持续发送，并观察光路被遮挡及恢复时的系统行为。</p>
+        </div>
+      </section>
       <section class="case-section">
         <h2>系统流程</h2>
         <div class="case-content">
@@ -34,21 +43,59 @@
         </div>
       </section>
       <section class="case-section">
-        <h2>设计与实现</h2>
+        <h2>方案与实现</h2>
         <div class="case-content">
-          <h3>收发验证</h3>
-          <p>团队分别测试了单字节和多字节消息。除了检验接收端能否显示发送内容，也检查了不同传输模式之间的切换。</p>
-          <h3>我的工作</h3>
-          <p>编写收发两端程序，负责联调、功能测试和软件优化。</p>
+          <h3>发送端</h3>
+          <p>程序读取输入与发送模式，将待发字节组织为光链路可传送的信号。单次模式用于验证一个消息，持续模式便于观察消息重复到达的过程。</p>
+          <h3>接收端</h3>
+          <p>接收端把接收到的光信号转换为可处理的数据，程序恢复字节并更新 OLED。展示件有独立外壳，可直接观察字符变化。</p>
+          <h3>收发联调</h3>
+          <p>分别检查单字节、多字节、遮挡和恢复几项测试。调试时用屏幕读数和发送端的输入作对照，区分接收失败和显示错误。</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>验证与结果</h2>
+        <div class="case-content">
+          <h3>课程记录</h3>
+          <p>结题报告记录了单字节与四字节演示，也记录了遮挡期间接收中断、光路恢复后继续接收的测试。视频节选聚焦接收端读数。</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>演示视频</h2>
+        <div class="case-content">
+          <p class="case-note">来自项目演示的无声节选，可在网页直接播放。</p>
+          <div class="case-videos">
+            <figure class="case-video">
+              <video controls playsinline preload="none" poster="../assets/projects/optical-receiver-test.webp" aria-label="光通信接收端演示">
+                <source src="../assets/project-media/optical-receiving.mp4" type="video/mp4">
+                <a href="../assets/project-media/optical-receiving.mp4">下载视频</a>
+              </video>
+              <figcaption><strong>光通信接收端演示</strong><span>节选展示接收端 OLED 上的字符变化。</span></figcaption>
+            </figure>
+          </div>
         </div>
       </section>
       <section class="case-section">
         <h2>项目图集</h2>
         <div class="case-content">
-          <div class="case-gallery"><figure class="case-figure wide compact"><a href="../assets/projects/optical-display.webp" aria-label="查看大图：实物展示中的接收端，可见外壳和 OLED 显示窗口。"><img src="../assets/projects/optical-display.webp" alt="光通信接收端实物及 OLED 显示窗口" width="112" height="116" loading="lazy" decoding="async"></a><figcaption>实物展示中的接收端，可见外壳和 OLED 显示窗口。</figcaption></figure></div>
+          <div class="case-gallery">
+            <figure class="case-figure wide compact"><a href="../assets/projects/optical-display.webp" aria-label="查看大图：实物展示中的接收端，可见外壳和 OLED 显示窗口。"><img src="../assets/projects/optical-display.webp" alt="光通信接收端实物及 OLED 显示窗口" width="112" height="116" loading="lazy" decoding="async"></a><figcaption>实物展示中的接收端，可见外壳和 OLED 显示窗口。</figcaption></figure>
+            <figure class="case-figure">
+              <a href="../assets/projects/optical-receiver-test.webp" aria-label="查看大图：接收端演示画面，显示多字节传输。">
+                <img src="../assets/projects/optical-receiver-test.webp" alt="接收端演示画面，显示多字节传输。" width="900" height="506" loading="lazy" decoding="async">
+              </a>
+              <figcaption>接收端演示画面，显示多字节传输。</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
-
+      <section class="case-section">
+        <h2>资料与文档</h2>
+        <div class="case-content">
+          <p><a href="../assets/project-docs/engineering-i-brief.pdf">查看项目技术简报（PDF）</a></p>
+          <p class="case-note">依据现有材料整理的公开版，包含任务、实现和验证记录。</p>
+        </div>
+      </section>
     </article>
     <nav class="case-related" aria-label="其他项目">
       <a href="../index.html#work">返回全部项目</a>
