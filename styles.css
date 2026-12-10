@@ -134,7 +134,7 @@ a:focus-visible { outline: 2px solid var(--notice); outline-offset: 4px; border-
 .project-detail + .project-detail { border-top: 1px solid var(--rule); }
 .project-detail h2 { margin: .3rem 0 .45rem; }
 .project-detail .date small { display: inline; margin-inline-start: .42rem; }
-.project-detail .meta + p { margin-top: .75rem; max-width: 39rem; }
+.project-detail .meta ~ p { margin-top: .75rem; max-width: 39rem; }
 
 .project-details:has(.project-detail:target) > .project-detail:not(:target) { display: none; }
 .project-details:has(.project-detail:target) > .project-detail:target { border-top: 0; }
