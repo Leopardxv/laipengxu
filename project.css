@@ -214,3 +214,11 @@
 .case-demo-link { margin-top: .8rem; font-weight: 700; }
 .case-supporting-figure { margin-top: 1.1rem; }
 .case-supporting-figure img { border: 1px solid var(--rule); }
+
+.case-repo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .28rem 1.05rem;
+  margin-top: .8rem;
+  font-weight: 700;
+}

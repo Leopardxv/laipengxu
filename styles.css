@@ -159,3 +159,13 @@ a:focus-visible { outline: 2px solid var(--notice); outline-offset: 4px; border-
   .page { width: 100%; padding-block: 0; }
   .entry { break-inside: avoid; }
 }
+
+.profile-github { margin-top: .75rem; font-size: .94rem; }
+.project-repos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .12rem 1rem;
+  margin-top: .25rem;
+  font-size: .88rem;
+  line-height: 1.58;
+}
