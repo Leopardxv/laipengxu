@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="数字电路课程设计。以 FPGA 上的八核 A32 风格 MCU 执行 8 点定点 FFT，展示指令集、访存组织及仿真和后布线结果。">
+  <meta name="theme-color" content="#faf9f5">
+  <title>FPGA 多核 MCU 设计与 8 点定点 FFT · 赖鹏旭</title>
+  <link rel="stylesheet" href="../styles.css?v=case-study">
+  <link rel="stylesheet" href="../project.css?v=github-links">
+</head>
+<body>
+  <main class="case-page">
+    <nav class="case-nav" aria-label="项目页导航">
+      <a href="../index.html#work">← 返回项目列表</a>
+      <span>赖鹏旭</span>
+    </nav>
+    <article aria-labelledby="case-title">
+      <header class="case-hero">
+        <div>
+          <p class="case-meta"><time datetime="2026-07">2026.07</time></p>
+          <h1 id="case-title">FPGA 多核 MCU 设计与 8 点定点 FFT</h1>
+          <p class="case-context">数字电路课程设计</p>
+          <p class="case-lede">在 FPGA 上实现 A32 风格 MCU，以 8 点定点 FFT 验证指令执行和访存路径。8 个同构核心并行处理同一组输入，每个核心负责计算一个频点。</p>
+          <p class="case-repo-links"><a href="https://github.com/Leopardxv/fpga-mcu-fft8">GitHub 项目资料</a></p>
+        </div>
+        <figure class="case-figure case-cover">
+          <a href="../assets/projects/mcu-fft-layout.webp" aria-label="查看 FPGA 器件布局大图"><img src="../assets/projects/mcu-fft-layout.webp" alt="Vivado 中的 FPGA 器件布局" width="1600" height="865" decoding="async"></a>
+          <figcaption>Vivado 实现后的器件布局。</figcaption>
+        </figure>
+      </header>
+      <section class="case-section">
+        <h2>题目与要求</h2>
+        <div class="case-content">
+          <p>用 Verilog 设计可执行指令的 MCU，完成取指、译码、ALU 运算、访存和写回，支持寄存器操作与分支跳转。将 8 点 FFT 写成程序，检查计算结果和最后一个频点写回时的周期计数。</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>实现方案</h2>
+        <div class="case-content">
+          <h3>指令与定点运算</h3>
+          <p>用 A32 风格编码组织基本指令和 packed halfword 扩展指令。32 位寄存器分别用高、低两个 16 位字段保存虚部和实部，复数加减、交换和乘加由指令序列完成。乘加路径拆成多拍执行，以缩短关键路径。</p>
+          <h3>并行计算与存储</h3>
+          <p>输入数据预装载后由 8 核共享，各核按频点执行各自的程序。每个频点写入独立的 RAM bank，避免各核争用同一个写端口。ILA 按频点顺序扫描结果，计时在全部结果写入后结束。</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>验证结果</h2>
+        <div class="case-content">
+          <table class="case-data-table">
+            <caption>课程报告中的仿真与实现结果</caption>
+            <tbody>
+              <tr><th scope="row">功能仿真</th><td>基础指令单独测试。FFT 顶层仿真中，8 个频点均成功写入，输出与参考值一致。</td></tr>
+              <tr><th scope="row">后布线时序</th><td>185 MHz，最差建立时间裕量 WNS 为 +0.002 ns。</td></tr>
+              <tr><th scope="row">单次计算</th><td>22 个时钟周期。按 185 MHz 折算，约 118.92 ns。</td></tr>
+              <tr><th scope="row">资源占用</th><td>36,298 个 Slice LUT、8,076 个 Slice Register、27 个 Block RAM Tile、0 个 DSP48，统计范围含调试逻辑。</td></tr>
+            </tbody>
+          </table>
+          <div class="case-gallery">
+            <figure class="case-figure wide">
+              <a href="../assets/projects/mcu-fft-simulation.webp" aria-label="查看 FFT 验证波形大图"><img src="../assets/projects/mcu-fft-simulation.webp" alt="Vivado 中记录的 FFT 顶层验证波形" width="1600" height="870" loading="lazy" decoding="async"></a>
+              <figcaption>课程报告中的 FFT 顶层验证波形。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

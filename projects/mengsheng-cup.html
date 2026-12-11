@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2024 年电子科技大学盟升杯电子设计竞赛低年级组二等奖作品，基于 STM32 的机箱温湿度测量器。">
+  <meta name="theme-color" content="#faf9f5">
+  <title>盟升杯 · 机箱温湿度测量器 · 赖鹏旭</title>
+  <link rel="stylesheet" href="../styles.css?v=case-study">
+  <link rel="stylesheet" href="../project.css?v=github-links">
+</head>
+<body>
+  <main class="case-page">
+    <nav class="case-nav" aria-label="项目页导航">
+      <a href="../index.html#work">← 返回项目列表</a>
+      <span>赖鹏旭</span>
+    </nav>
+    <article aria-labelledby="case-title">
+      <header class="case-hero">
+        <div>
+          <p class="case-meta"><time datetime="2024-09">2024.09</time>–<time datetime="2024-10">10</time></p>
+          <h1 id="case-title">机箱温湿度测量器</h1>
+          <p class="case-context">电子科技大学盟升杯电子设计竞赛 · 低年级组 A 题</p>
+          <p class="award">低年级组二等奖</p>
+          <p class="case-lede">用 STM32 和 DHT11 采集机箱温湿度，经 OLED 显示实时读数。用户可以通过按键或蓝牙调整阈值与采样周期，数据超限时由 LED 和蜂鸣器报警。</p>
+          <p class="case-repo-links"><a href="https://github.com/Leopardxv/stm32_project/tree/main/project001">GitHub STM32 工程</a></p>
+        </div>
+        <figure class="case-figure case-cover">
+          <a href="../assets/projects/mengsheng-system.webp" aria-label="查看温湿度测量器的系统框图"><img src="../assets/projects/mengsheng-system.webp" alt="温湿度传感器、STM32、OLED、蓝牙和按键之间的连接关系" width="1023" height="385" decoding="async"></a>
+          <figcaption>参赛报告中的系统框图。</figcaption>
+        </figure>
+      </header>
+      <section class="case-section">
+        <h2>赛题要求</h2>
+        <div class="case-content">
+          <p>A 题要求制作机箱温湿度测量器，完成开机自检、测量和显示、超限告警、按键调节阈值与测量速率，并考虑机箱内的体积和供电条件。</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>系统实现</h2>
+        <div class="case-content">
+          <h3>采集与显示</h3>
+          <p>STM32F401CCU6 周期性读取 DHT11。OLED 显示温湿度读数，并可切换到温度变化曲线。开机阶段配合启动画面和 LED 闪烁进行自检。</p>
+          <h3>参数设置与报警</h3>
+          <p>按键用于本地设置，手机可通过蓝牙串口发送参数。测量值超过阈值时，红色 LED 闪烁，蜂鸣器发出提示。</p>
+          <div class="case-gallery">
+            <figure class="case-figure wide">
+              <a href="../assets/projects/mengsheng-board.webp" aria-label="查看测量器电路连接图"><img src="../assets/projects/mengsheng-board.webp" alt="机箱温湿度测量器的电路连接图" width="1269" height="594" loading="lazy" decoding="async"></a>
+              <figcaption>报告中的电路连接图，展示主控和各外设的接线。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="case-section">
+        <h2>调试与结果</h2>
+        <div class="case-content">
+          <p>参赛报告记录了温湿度测量、按键调节、手机蓝牙下发参数和报警等功能的测试。作品获得低年级组二等奖。</p>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
